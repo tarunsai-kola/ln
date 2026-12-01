@@ -91,6 +91,37 @@ const Mentor = () => {
             // phone: "9965039335"
             experience: "10+ Years"
         },
+        {
+            image: IMAGE_HELPER.MENTOR_RAVI,
+            name: "Dr. S. Ravi, M.E., Ph.D.",
+            role: "Embedded Engineer",
+            domainSpecialist: "Embedded Engineer",
+            designation: "Associate Professor",
+            worksAt: "Seshadri Rao Gudlavalleru Engineering College",
+            experience: "18+ years",
+            profileDetails: {
+                summary: "Engineering Post Graduate and Doctorate (Ph.D.) in VLSI Design with strong expertise in Embedded Systems, ASIC & FPGA Technologies, and HDL programming.",
+                education: [
+                    "Ph.D. in VLSI Design — Anna University, Chennai (2018)",
+                    "M.E. in VLSI Design — Vel Tech Engineering College, Anna University (78%, Distinction & Gold Medalist)",
+                    "B.E. in Electronics & Communication Engineering — Karunya Institute of Technology"
+                ],
+                skills: [
+                    "HDLs: Verilog HDL, SystemVerilog, VHDL",
+                    "Languages: C, C++, Embedded C, OpenMP, MPI, CUDA",
+                    "Microprocessors & Assembly: 8085, 8086, 8051",
+                    "EDA & Simulators: Xilinx Vivado, XST, Quartus II, Cadence (Virtuoso, Spectre, Quantus, Genus, Innovus), QuestaSim, ModelSim, Keil uVision, OrCAD",
+                    "Target Devices: Xilinx FPGA (Spartan 2, 3, 3E, 6) & Altera DE0"
+                ],
+                highlights: [
+                    "18 years of teaching, research & academic leadership experience (Former HoD; Associate Professor since 2019)",
+                    "59 Publications: 2 Books, 4 Book Chapters, 26 International Journals (12 SCI, 3 Scopus) & 22 Conferences",
+                    "5 Patents Granted / Published across IoT, VLSI, Edge Computing & Robotics",
+                    "41+ Guest Lectures delivered; NPTEL Elite Gold & Silver Medalist (Top 1% / Top 5%)",
+                    "Memberships: ISTE (Life Member), IE(I), IAENG (Life Member), Society for Learning Technologies"
+                ]
+            }
+        },
         // {
         //     image: IMAGE_HELPER.MENTOR_ARJUN,
         //     name: "Arjun",
@@ -196,7 +227,7 @@ const Mentor = () => {
                     footer={null}
                     centered
                     width="92%"
-                    style={{ maxWidth: 600 }}
+                    style={{ maxWidth: selectedMentor?.profileDetails ? 700 : 600 }}
                     className="bio-modal"
                     styles={{
                         content: {
@@ -232,6 +263,46 @@ const Mentor = () => {
                                     )}
                                 </div>
                             </div>
+                            {selectedMentor.profileDetails && (
+                                <div className="space-y-4 max-h-[55vh] overflow-y-auto pr-1 text-left border-t border-slate-100 pt-4">
+                                    {selectedMentor.profileDetails.summary && (
+                                        <div>
+                                            <h4 className="text-xs font-black uppercase tracking-wider text-secondary mb-1">Summary</h4>
+                                            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{selectedMentor.profileDetails.summary}</p>
+                                        </div>
+                                    )}
+                                    {selectedMentor.profileDetails.education && (
+                                        <div>
+                                            <h4 className="text-xs font-black uppercase tracking-wider text-secondary mb-1.5">Education</h4>
+                                            <ul className="list-disc pl-4 space-y-1 text-xs text-slate-600">
+                                                {selectedMentor.profileDetails.education.map((edu, i) => (
+                                                    <li key={i}>{edu}</li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
+                                    {selectedMentor.profileDetails.skills && (
+                                        <div>
+                                            <h4 className="text-xs font-black uppercase tracking-wider text-secondary mb-1.5">Technical Skills</h4>
+                                            <ul className="list-disc pl-4 space-y-1 text-xs text-slate-600">
+                                                {selectedMentor.profileDetails.skills.map((skill, i) => (
+                                                    <li key={i}>{skill}</li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
+                                    {selectedMentor.profileDetails.highlights && (
+                                        <div>
+                                            <h4 className="text-xs font-black uppercase tracking-wider text-secondary mb-1.5">Key Achievements & Research</h4>
+                                            <ul className="list-disc pl-4 space-y-1 text-xs text-slate-600">
+                                                {selectedMentor.profileDetails.highlights.map((item, i) => (
+                                                    <li key={i}>{item}</li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
                             <div className="flex flex-col gap-3 mt-4">
                                 {selectedMentor.bioFile && (
                                     <button
