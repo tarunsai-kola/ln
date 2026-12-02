@@ -342,7 +342,7 @@ if (typeof window !== "undefined") {
 
     // If we are in an impersonated tab (any token in session), save everything to session instead —
     // EXCEPT the portal-login keys above which must survive page refresh.
-    const isIsolated = !!(sessionStorage.getItem("bdaToken") || sessionStorage.getItem("advTeamToken") || sessionStorage.getItem("operationToken") || sessionStorage.getItem("interviewerToken"));
+    const isIsolated = !!(sessionStorage.getItem("bdaToken") || sessionStorage.getItem("advTeamToken") || sessionStorage.getItem("operationToken") || sessionStorage.getItem("interviewerToken") || sessionStorage.getItem("hrToken"));
     if (isIsolated && !alwaysLocalKeys.includes(key)) {
       sessionStorage.setItem(key, value);
       window.AccenlearnAuth[key] = value;

@@ -10,6 +10,7 @@ const AdvOperation = require("../models/CreateAdvOperation");
 const AdvTeam = require("../models/CreateAdvTeam");
 const MarketingTeam = require("../models/CreateMarketing");
 const Interviewer = require("../models/Interviewer");
+const HR = require("../models/CreateHR");
 
 /**
  * @route   POST /api/admin/impersonate
@@ -74,6 +75,12 @@ router.post("/impersonate", verifyAdminCookie, async (req, res) => {
           tokenPayload = { id: user._id, email: user.email, role: "interviewer" };
         }
         break;
+      case "HR":
+        user = await HR.findById(userId);
+        if (user) {
+          tokenPayload = { id: user._id, email: user.email, role: "HR" };
+        }
+        break;
       default:
         return res.status(400).json({ message: "Invalid role specified" });
     }
@@ -124,6 +131,9 @@ router.post("/impersonate", verifyAdminCookie, async (req, res) => {
         fullname: user.fullname,
         email: user.email
       };
+    } else if (normalizedRole === "HR") {
+      responseData.hrId = user._id;
+      responseData.hrName = user.fullname;
     }
 
     res.status(200).json(responseData);

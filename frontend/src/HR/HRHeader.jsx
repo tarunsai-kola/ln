@@ -12,9 +12,11 @@ const HRHeader = () => {
   const hrName = localStorage.getItem("hrName") || "HR Manager";
 
   const handleLogout = () => {
-    localStorage.removeItem("hrToken");
-    localStorage.removeItem("hrId");
-    localStorage.removeItem("hrName");
+    ["hrToken", "hrId", "hrName"].forEach((key) => {
+      localStorage.removeItem(key);
+      sessionStorage.removeItem(key);
+      if (window.AccenlearnAuth) delete window.AccenlearnAuth[key];
+    });
     toast.success("Logout successful!!!");
     setTimeout(() => {
       navigate("/hrlogin");

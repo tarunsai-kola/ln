@@ -17,7 +17,8 @@ const Mentor = () => {
             worksAt: "Sriram Engineering College",
             experience: "19+ years",
             resume: IMAGE_HELPER.MENTOR_CV_KUMAR,
-            bioFile: IMAGE_HELPER.MENTOR_BIO_KUMAR
+            bioFile: IMAGE_HELPER.MENTOR_BIO_KUMAR,
+            pinnedFirst: true
         },
         {
             image: IMAGE_HELPER.MENTOR_USHARANI,
@@ -74,7 +75,7 @@ const Mentor = () => {
         // },
         // 
         {
-            // image: IMAGE_HELPER.MENTOR_ANJALI,
+            image: IMAGE_HELPER.MENTOR_TARUN,
             name: "Tarun Sai",
             role: "MERN Stack + AI Engineer",
             domainSpecialist: "MERN Stack + AI Engineer",
@@ -132,6 +133,19 @@ const Mentor = () => {
         // }
     ];
 
+    const parseExperienceYears = (exp = "") => {
+        const match = String(exp).match(/(\d+(?:\.\d+)?)/);
+        if (!match) return 0;
+        const base = parseFloat(match[1]);
+        return String(exp).includes("+") ? base + 0.1 : base;
+    };
+
+    const sortedMentors = [...mentors].sort((a, b) => {
+        if (a.pinnedFirst && !b.pinnedFirst) return -1;
+        if (!a.pinnedFirst && b.pinnedFirst) return 1;
+        return parseExperienceYears(b.experience) - parseExperienceYears(a.experience);
+    });
+
     const openBio = (mentor) => {
         if (mentor.externalProfile) {
             window.open(mentor.externalProfile, '_blank');
@@ -159,7 +173,7 @@ const Mentor = () => {
                     />
 
                     <div className="flex flex-wrap justify-center gap-x-8 gap-y-16 mt-20">
-                        {mentors.map((mentor, index) => (
+                        {sortedMentors.map((mentor, index) => (
                             <div
                                 key={index}
                                 className="flex flex-col group w-full sm:w-[calc(50%-2rem)] lg:w-[calc(33.33%-2rem)] min-w-[280px] max-w-[340px]"

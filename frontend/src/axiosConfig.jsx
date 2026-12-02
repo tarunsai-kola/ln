@@ -35,11 +35,11 @@ axios.interceptors.request.use(
                 config.headers.Authorization = advOperationToken.startsWith("Bearer ") ? advOperationToken : `Bearer ${advOperationToken}`;
             } else if ((opPaths.includes(currentPath) || currentPath.includes("operation")) && operationToken) {
                 config.headers.Authorization = operationToken.startsWith("Bearer ") ? operationToken : `Bearer ${operationToken}`;
-            } else if ((currentPath.includes("hr") || currentPath.includes("absent-requests")) && (hrToken || adminToken)) {
-                const activeToken = hrToken || adminToken;
-                config.headers.Authorization = activeToken.startsWith("Bearer ") ? activeToken : `Bearer ${activeToken}`;
             } else if ((adminPaths.includes(currentPath) || currentPath.includes("admin")) && adminToken) {
                 config.headers.Authorization = adminToken.startsWith("Bearer ") ? adminToken : `Bearer ${adminToken}`;
+            } else if ((currentPath.startsWith("/hr") || currentPath.includes("absent-requests")) && (hrToken || adminToken)) {
+                const activeToken = hrToken || adminToken;
+                config.headers.Authorization = activeToken.startsWith("Bearer ") ? activeToken : `Bearer ${activeToken}`;
             } else if (token) {
                 config.headers.Authorization = token.startsWith("Bearer ") ? token : `Bearer ${token}`;
             }

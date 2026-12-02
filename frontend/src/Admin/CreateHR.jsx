@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import API from "../API";
 import toast, { Toaster } from "react-hot-toast";
-import { Users, Plus, X, Edit2, Trash2, EyeOff, Send, Mail, UserCog, User, ShieldCheck, Lock } from "lucide-react";
+import { Users, Plus, X, Edit2, Trash2, EyeOff, Send, Mail, UserCog, User, ShieldCheck, Lock, LogIn } from "lucide-react";
 
 const CreateHR = () => {
   const [isFormVisible, setIsFormVisible] = useState(false);
@@ -16,6 +16,7 @@ const CreateHR = () => {
 
   const [editingHrId, setEditingHrId] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [loggingInId, setLoggingInId] = useState(null);
 
   const toggleVisibility = () => {
     setIsFormVisible((prevState) => !prevState);
@@ -136,6 +137,39 @@ const CreateHR = () => {
       } catch (error) {
         toast.error("An error occurred while updating status.");
       }
+    }
+  };
+
+  const handleLoginHR = async (hr) => {
+    try {
+      setLoggingInId(hr._id);
+      const adminToken = localStorage.getItem("adminToken");
+      const response = await axios.post(
+        `${API}/api/admin/impersonate`,
+        { userId: hr._id, role: "HR" },
+        {
+          withCredentials: true,
+          headers: adminToken ? { Authorization: `Bearer ${adminToken}` } : {},
+        }
+      );
+
+      if (response.status === 200) {
+        toast.success(`Logged in as ${hr.fullname}! Opening HR portal...`);
+        const { token, hrId, hrName } = response.data;
+        const targetId = hrId || hr._id;
+        const targetName = hrName || hr.fullname || "";
+
+        const impersonateUrl = `/hrdashboard?impToken=${encodeURIComponent(token)}&impId=${encodeURIComponent(targetId)}&impName=${encodeURIComponent(targetName)}&impType=hrToken`;
+
+        setTimeout(() => {
+          window.open(impersonateUrl, "_blank");
+        }, 400);
+      }
+    } catch (error) {
+      console.error("Direct HR login error:", error);
+      toast.error(error.response?.data?.message || "Failed to log in to HR account");
+    } finally {
+      setLoggingInId(null);
     }
   };
 
@@ -286,6 +320,7 @@ const CreateHR = () => {
                       <th className="pb-4 font-black text-xs uppercase tracking-widest text-slate-400">Personnel Info</th>
                       <th className="pb-4 font-black text-xs uppercase tracking-widest text-slate-400">Designation</th>
                       <th className="pb-4 font-black text-xs uppercase tracking-widest text-slate-400">Status</th>
+                      <th className="pb-4 font-black text-xs uppercase tracking-widest text-slate-400 text-center">Login</th>
                       <th className="pb-4 font-black text-xs uppercase tracking-widest text-slate-400 text-center">Credentials</th>
                       <th className="pb-4 font-black text-xs uppercase tracking-widest text-slate-400 text-right">Actions</th>
                     </tr>
@@ -317,6 +352,21 @@ const CreateHR = () => {
                             <div className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div>
                             <span className="text-xs font-bold text-emerald-600 uppercase tracking-widest">{hr.status}</span>
                           </div>
+                        </td>
+                        <td className="py-4 text-center">
+                          <button
+                            onClick={() => handleLoginHR(hr)}
+                            disabled={loggingInId === hr._id}
+                            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 font-bold text-xs transition-all shadow-sm cursor-pointer disabled:opacity-50"
+                            title={`Direct Login to ${hr.fullname}'s HR Account`}
+                          >
+                            {loggingInId === hr._id ? (
+                              <div className="w-3.5 h-3.5 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+                            ) : (
+                              <LogIn size={14} />
+                            )}
+                            <span>Login</span>
+                          </button>
                         </td>
                         <td className="py-4 text-center">
                           <button 
