@@ -164,6 +164,7 @@ export default function App() {
         incentive: "10,000",
         monthlyTargets: "target to be confirmed by management",
         probationPeriod: "four (4) months",
+        ojtDays: "5 working days",
         includePostProbationCtc: true,
         postProbationCtc: prev.postProbationCtc || "4.0 LPA",
       }));
@@ -831,6 +832,19 @@ Full Terms and Annexure-A apply as per Grow More Solutions corporate policy.`;
                             value={formData.monthlyTargets}
                             onChange={handleChange}
                             placeholder="target to be confirmed by management"
+                            className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-sky-600 focus:ring-2 focus:ring-sky-100 outline-none transition-all font-medium text-slate-900"
+                          />
+                        </div>
+                        <div className="sm:col-span-2">
+                          <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                            On Job Training (OJT) Days (Unpaid)
+                          </label>
+                          <input
+                            type="text"
+                            name="ojtDays"
+                            value={formData.ojtDays}
+                            onChange={handleChange}
+                            placeholder="5 working days"
                             className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-sky-600 focus:ring-2 focus:ring-sky-100 outline-none transition-all font-medium text-slate-900"
                           />
                         </div>

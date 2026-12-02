@@ -36,10 +36,11 @@ async function generateOfferLetterDocxBuffer(details) {
     monthlyTargets = "target to be confirmed by management",
     internshipDuration = "four (4) months",
     probationPeriod = "four (4) months",
-    ojtDays = "10 working days",
+    ojtDays = letterType === "full_time" ? "5 working days" : "10 working days",
     postProbationCtc = "",
     includePostProbationCtc = false
   } = details;
+  const effectiveOjtDays = ojtDays || (letterType === "full_time" ? "5 working days" : "10 working days");
 
   // Resolve template path
   const templateName =
@@ -121,7 +122,7 @@ async function generateOfferLetterDocxBuffer(details) {
 
     if ((postProbationCtc || includePostProbationCtc) && postProbationCtc) {
       const oldSnippet = `After 10 working days of OJT, you will be working on probation for the aforesaid period. Your total compensation will be INR ${fixed} per month + INR ${inc} performance-based incentive. All benefits and allowances will be governed as per company policy.`;
-      const newSnippet = `After 10 working days of OJT, during the probationary period of ${probation}, your monthly compensation will be INR ${fixed} (Fixed Base) + INR ${inc} performance-based incentive. Upon successful completion of the ${probation} probation period, subject to satisfactory performance evaluation, target achievements, and management discretion, you may be considered for an annual compensation package of up to ${postProbationCtc}. All benefits and allowances will be governed as per company policy.`;
+      const newSnippet = `After ${effectiveOjtDays} of OJT, during the probationary period of ${probation}, your monthly compensation will be INR ${fixed} (Fixed Base) + INR ${inc} performance-based incentive. Upon successful completion of the ${probation} probation period, subject to satisfactory performance evaluation, target achievements, and management discretion, you may be considered for an annual compensation package of up to ${postProbationCtc}. All benefits and allowances will be governed as per company policy.`;
       if (xml.includes(oldSnippet)) {
         xml = xml.replace(oldSnippet, xmlEscape(newSnippet));
       } else {
@@ -130,6 +131,10 @@ async function generateOfferLetterDocxBuffer(details) {
           xmlEscape(`during the probationary period of ${probation}, your monthly compensation will be INR ${fixed} (Fixed Base) + INR ${inc} performance-based incentive. Upon successful completion of the ${probation} probation period, subject to satisfactory performance evaluation, target achievements, and management discretion, you may be considered for an annual compensation package of up to ${postProbationCtc}. All benefits and allowances will be governed as per company policy.`)
         );
       }
+    }
+
+    if (effectiveOjtDays && effectiveOjtDays !== "10 working days") {
+      xml = xml.replace(/10 working days/g, xmlEscape(effectiveOjtDays));
     }
   }
 
@@ -157,10 +162,11 @@ async function generateOfferLetterPDFBuffer(details) {
     monthlyTargets = "target to be confirmed by management",
     internshipDuration = "four (4) months",
     probationPeriod = "four (4) months",
-    ojtDays = "10 working days",
+    ojtDays = letterType === "full_time" ? "5 working days" : "10 working days",
     postProbationCtc = "",
     includePostProbationCtc = false
   } = details;
+  const effectiveOjtDays = ojtDays || (letterType === "full_time" ? "5 working days" : "10 working days");
 
   const pdfDoc = await PDFDocument.create();
 
@@ -355,14 +361,14 @@ async function generateOfferLetterPDFBuffer(details) {
 
   drawHeading("On Job Training Period (OJT)");
   drawParagraph(
-    `Please be advised that the training period will be of ${ojtDays}, which will be UNPAID. In the event of taking any leave during the On Job Training (OJT) period, it will be necessary to recommence the training from the initial day upon return. This policy ensures the comprehensive acquisition of the skills and knowledge essential for optimal performance in the designated role.`
+    `Please be advised that the training period will be of ${effectiveOjtDays}, which will be UNPAID. In the event of taking any leave during the On Job Training (OJT) period, it will be necessary to recommence the training from the initial day upon return. This policy ensures the comprehensive acquisition of the skills and knowledge essential for optimal performance in the designated role.`
   );
 
   drawHeading("Remuneration");
   drawParagraph(
     isFullTimeWithLpa
-      ? `After ${ojtDays} of OJT, during the probationary period of ${probationPeriod || "four (4) months"}, you will be offered a monthly compensation of INR ${fixedCompensation} (Fixed Base) + INR ${incentive} (Performance-Based Incentive). Upon successful completion of the ${probationPeriod || "four (4) months"} probation period, subject to satisfactory performance evaluation, target achievements, and management discretion, you may be considered for an annual compensation package of up to ${postProbationCtc}. All benefits and allowances will be governed as per company policy.\nNote: ${probationPeriod || "4-Month"} Probation period.\nFor detailed terms of the contract, kindly refer to the Terms of Employment (Annexure-A) for your review and acceptance. If you choose to accept this offer of employment, please revert to our mail confirming your acceptance and also submit the hard copy to the HR Department.`
-      : `After ${ojtDays} of OJT, you will be offered a total compensation of INR ${fixedCompensation} per month + INR ${incentive} ${letterType === "full_time" ? "performance-based incentive" : "based on performance incentive"
+      ? `After ${effectiveOjtDays} of OJT, during the probationary period of ${probationPeriod || "four (4) months"}, you will be offered a monthly compensation of INR ${fixedCompensation} (Fixed Base) + INR ${incentive} (Performance-Based Incentive). Upon successful completion of the ${probationPeriod || "four (4) months"} probation period, subject to satisfactory performance evaluation, target achievements, and management discretion, you may be considered for an annual compensation package of up to ${postProbationCtc}. All benefits and allowances will be governed as per company policy.\nNote: ${probationPeriod || "4-Month"} Probation period.\nFor detailed terms of the contract, kindly refer to the Terms of Employment (Annexure-A) for your review and acceptance. If you choose to accept this offer of employment, please revert to our mail confirming your acceptance and also submit the hard copy to the HR Department.`
+      : `After ${effectiveOjtDays} of OJT, you will be offered a total compensation of INR ${fixedCompensation} per month + INR ${incentive} ${letterType === "full_time" ? "performance-based incentive" : "based on performance incentive"
       }. All benefits and allowances will be governed as per company policy.\nNote: ${letterType === "full_time" ? "4-Month Probation period." : "4-Month Intern period."
       }\nFor detailed terms of the contract, kindly refer to the Terms of Employment (Annexure-A) for your review and acceptance. If you choose to accept this offer of employment, please revert to our mail confirming your acceptance and also submit the hard copy to the HR Department.`
   );
@@ -585,7 +591,7 @@ async function sendOfferLetterEmail(details) {
     monthlyTargets,
     internshipDuration = "four (4) months",
     probationPeriod = "four (4) months",
-    ojtDays = "10 working days",
+    ojtDays = letterType === "full_time" ? "5 working days" : "10 working days",
     postProbationCtc = "",
     includePostProbationCtc = false,
     emailSubject,

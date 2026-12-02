@@ -118,6 +118,7 @@ const HRSendOfferLetter = () => {
         incentive: "10,000",
         monthlyTargets: "target to be confirmed by management",
         probationPeriod: "four (4) months",
+        ojtDays: "5 working days",
         includePostProbationCtc: true,
         postProbationCtc: prev.postProbationCtc || "4.0 LPA",
       }));
@@ -963,6 +964,20 @@ Date:	`;
                             value={formData.probationPeriod}
                             onChange={handleChange}
                             placeholder="four (4) months"
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition-all"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-black text-slate-700 uppercase tracking-wider mb-1.5">
+                            On Job Training (OJT) Days
+                          </label>
+                          <input
+                            type="text"
+                            name="ojtDays"
+                            value={formData.ojtDays}
+                            onChange={handleChange}
+                            placeholder="5 working days"
                             className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition-all"
                           />
                         </div>
