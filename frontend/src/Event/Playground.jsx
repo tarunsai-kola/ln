@@ -114,7 +114,7 @@ const Playground = () => {
         setState((prev) => ({ ...prev, cameraPiPActive: false }));
         return;
       }
-
+                          
       await openCameraPiP();
     } catch (error) {
       console.error("PiP toggle failed:", error);

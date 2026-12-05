@@ -1272,7 +1272,7 @@ Full Terms and Annexure-A apply as per Grow More Solutions corporate policy.`;
                       On Job Training Period (OJT)
                     </h4>
                     <p className="text-xs">
-                      Please be advised that the training period will be of <strong>{formData.ojtDays}</strong>, which will be <strong>UNPAID</strong>. In the event of taking any leave during the On Job Training (OJT) period, it will be necessary to recommence the training from the initial day upon return. This policy ensures the comprehensive acquisition of the skills and knowledge essential for optimal performance in the designated role.
+                      Please be advised that the training period will be of <strong>{formData.ojtDays}</strong>,In the event of taking any leave during the On Job Training (OJT) period, it will be necessary to recommence the training from the initial day upon return. This policy ensures the comprehensive acquisition of the skills and knowledge essential for optimal performance in the designated role.
                     </p>
                   </div>
 

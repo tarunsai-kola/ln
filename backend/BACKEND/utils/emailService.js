@@ -26,7 +26,7 @@ const hrTransporter = nodemailer.createTransport({
     secure: true,
     auth: {
         user: (process.env.SMTP_HR_EMAIL || "hr@accenlearn.com").trim(),
-        pass: (process.env.SMTP_HR_PASS || "cgzx nzax gkhn pwyu").replace(/^["']|["']$/g, "").trim(),
+        pass: (process.env.SMTP_HR_PASS || "").replace(/^["']|["']$/g, "").trim(),
     }
 });
 

@@ -344,7 +344,7 @@ async function generateOfferLetterPDFBuffer(details) {
 
   drawHeading("On Job Training Period (OJT)");
   drawParagraph(
-    `Please be advised that the training period will be of ${ojtDays}, which will be UNPAID. In the event of taking any leave during the On Job Training (OJT) period, it will be necessary to recommence the training from the initial day upon return. This policy ensures the comprehensive acquisition of the skills and knowledge essential for optimal performance in the designated role.`
+    `Please be advised that the training period will be of ${ojtDays}, In the event of taking any leave during the On Job Training (OJT) period, it will be necessary to recommence the training from the initial day upon return. This policy ensures the comprehensive acquisition of the skills and knowledge essential for optimal performance in the designated role.`
   );
 
   drawHeading("Remuneration");

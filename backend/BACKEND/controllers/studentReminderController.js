@@ -1,11 +1,9 @@
 const nodemailer = require("nodemailer");
 
-// Create dedicated HR Transporter using credentials specified in backend/.env:
-// SMTP_HR_EMAIL=hr@accenlearn.com
-// SMTP_HR_PASS="cgzx nzax gkhn pwyu"
+// Create dedicated HR Transporter using credentials specified in .env (SMTP_HR_EMAIL / SMTP_HR_PASS)
 function getHrTransporter() {
   const user = (process.env.SMTP_HR_EMAIL || "hr@accenlearn.com").trim();
-  const rawPass = process.env.SMTP_HR_PASS || "cgzx nzax gkhn pwyu";
+  const rawPass = process.env.SMTP_HR_PASS || "";
   const pass = rawPass.replace(/^["']|["']$/g, "").trim();
 
   return nodemailer.createTransport({

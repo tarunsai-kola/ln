@@ -364,7 +364,7 @@ ${letterType === "full_time"
         : `The internship is for a period of ${formData.internshipDuration} from the date of joining, inclusive of the job training period. The Company may, at its discretion, consider you for further opportunities based on your performance.`}
 
 On Job Training Period (OJT)
-Please be advised that the training period will be of ${formData.ojtDays}, which will be UNPAID. In the event of taking any leave during the On Job Training (OJT) period, it will be necessary to recommence the training from the initial day upon return. This policy ensures the comprehensive acquisition of the skills and knowledge essential for optimal performance in the designated role.
+Please be advised that the training period will be of ${formData.ojtDays}. In the event of taking any leave during the On Job Training (OJT) period, it will be necessary to recommence the training from the initial day upon return. This policy ensures the comprehensive acquisition of the skills and knowledge essential for optimal performance in the designated role.
 
 Remuneration
 ${letterType === "full_time" && formData.includePostProbationCtc && formData.postProbationCtc
@@ -1377,7 +1377,7 @@ Date:	`;
                       On Job Training Period (OJT)
                     </h4>
                     <p className="text-xs">
-                      Please be advised that the training period will be of <strong>{formData.ojtDays}</strong>, which will be <strong>UNPAID</strong>. In the event of taking any leave during the On Job Training (OJT) period, it will be necessary to recommence the training from the initial day upon return. This policy ensures the comprehensive acquisition of the skills and knowledge essential for optimal performance in the designated role.
+                      Please be advised that the training period will be of <strong>{formData.ojtDays}</strong>, In the event of taking any leave during the On Job Training (OJT) period, it will be necessary to recommence the training from the initial day upon return. This policy ensures the comprehensive acquisition of the skills and knowledge essential for optimal performance in the designated role.
                     </p>
                   </div>
 
