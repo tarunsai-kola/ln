@@ -114,7 +114,7 @@ async function generateOfferLetterPDFBuffer(details) {
     designation = letterType === "full_time"
       ? "Business Development Associate"
       : "Business Development Intern",
-    workLocation = "Grow More Solutions at 5th floor, Primehub Building, JP Nagar 2nd Phase, 2nd Stage, Near Ragigudda Metro Station, Bengaluru – 560041.",
+    workLocation = "Grow More Solutions at 23, 23rd Main, 5th Cross St, 2nd Phase, J. P. Nagar, Bengaluru, Karnataka 560041.",
     fixedCompensation = letterType === "full_time" ? "15,000" : "12,500",
     incentive = "10,000",
     monthlyTargets = "target to be confirmed by management",
@@ -330,7 +330,7 @@ async function generateOfferLetterPDFBuffer(details) {
 
   drawHeading("Engagement");
   drawParagraph(
-    `You are ${letterType === "full_time" ? "employed" : "engaged"} by the Company in the role of ${designation} in the ${department} department with Grow More Solutions at 5th floor, Primehub Building, JP Nagar 2nd Phase, 2nd Stage, Near Ragigudda Metro Station, Bengaluru – 560041.`
+    `You are ${letterType === "full_time" ? "employed" : "engaged"} by the Company in the role of ${designation} in the ${department} department with Grow More Solutions at 23, 23rd Main, 5th Cross St, 2nd Phase, J. P. Nagar, Bengaluru, Karnataka 560041.`
   );
 
   drawHeading("Period of Service");
@@ -926,7 +926,7 @@ app.post("/api/send-offer-letter", async (req, res) => {
               Warm regards,<br/>
               <strong>Human Resources Department</strong><br/>
               Grow More Solutions<br/>
-              <span style="color: #64748b; font-size: 12px;">5th floor, Primehub Building, JP Nagar 2nd Phase, Bengaluru – 560041</span>
+              <span style="color: #64748b; font-size: 12px;">23, 23rd Main, 5th Cross St, 2nd Phase, J. P. Nagar, Bengaluru, Karnataka 560041</span>
             </p>
           </div>
 

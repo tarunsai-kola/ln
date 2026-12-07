@@ -44,7 +44,7 @@ const offerLetterSchema = new mongoose.Schema(
     workLocation: {
       type: String,
       default:
-        "Accenlearn at 5th floor, Primehub Building, JP Nagar 2nd Phase, 2nd Stage, Near Ragigudda Metro Station, Bengaluru – 560041."
+        "Accenlearn at 23, 23rd Main, 5th Cross St, 2nd Phase, J. P. Nagar, Bengaluru, Karnataka 560041."
     },
     fixedCompensation: {
       type: String,

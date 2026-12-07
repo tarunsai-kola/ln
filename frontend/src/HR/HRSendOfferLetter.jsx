@@ -94,7 +94,7 @@ const HRSendOfferLetter = () => {
     ccEmail: "hr@accenlearn.com",
     customNotes: "",
     workLocation:
-      "Accenlearn at 5th floor, Primehub Building, JP Nagar 2nd Phase, 2nd Stage, Near Ragigudda Metro Station, Bengaluru – 560041.",
+      "Accenlearn at 23, 23rd Main, 5th Cross St, 2nd Phase, J. P. Nagar, Bengaluru, Karnataka 560041.",
   });
 
   // Handle Type switch
@@ -356,7 +356,7 @@ Work Location: ${formData.workLocation}
 ${letterType === "full_time" && formData.includePostProbationCtc && formData.postProbationCtc ? `Probation Remuneration: INR ${formData.fixedCompensation} (Base) + INR ${formData.incentive} (Incentive) / month\nAnnual CTC: Up to ${formData.postProbationCtc} (Subject to performance review post-probation)` : ""}
 
 Engagement
-You are ${letterType === "full_time" ? "employed" : "engaged"} by the Company in the role of ${formData.designation} in the ${formData.department} department with Accenlearn at 5th floor, Primehub Building, JP Nagar 2nd Phase, 2nd Stage, Near Ragigudda Metro Station, Bengaluru – 560041.
+You are ${letterType === "full_time" ? "employed" : "engaged"} by the Company in the role of ${formData.designation} in the ${formData.department} department with Accenlearn at 23, 23rd Main, 5th Cross St, 2nd Phase, J. P. Nagar, Bengaluru, Karnataka 560041.
 
 Period of Service
 ${letterType === "full_time"
@@ -1355,7 +1355,7 @@ Date:	`;
                       Engagement
                     </h4>
                     <p className="text-xs">
-                      You are {letterType === "full_time" ? "employed" : "engaged"} by the Company in the role of <strong>{formData.designation}</strong> in the <span className="bg-indigo-50 font-bold px-1.5 py-0.5 rounded border border-indigo-100 text-indigo-900">{formData.department}</span> department with Accenlearn at 5th floor, Primehub Building, JP Nagar 2nd Phase, 2nd Stage, Near Ragigudda Metro Station, Bengaluru – 560041.
+                      You are {letterType === "full_time" ? "employed" : "engaged"} by the Company in the role of <strong>{formData.designation}</strong> in the <span className="bg-indigo-50 font-bold px-1.5 py-0.5 rounded border border-indigo-100 text-indigo-900">{formData.department}</span> department with Accenlearn at 23, 23rd Main, 5th Cross St, 2nd Phase, J. P. Nagar, Bengaluru, Karnataka 560041.
                     </p>
                   </div>
 

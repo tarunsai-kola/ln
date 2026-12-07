@@ -156,7 +156,7 @@ async function generateOfferLetterPDFBuffer(details) {
     dateOfJoining = "",
     department = "Inside Sales",
     designation = letterType === "full_time" ? "Business Development Associate" : "Business Development Intern",
-    workLocation = "Accenlearn at 5th floor, Primehub Building, JP Nagar 2nd Phase, 2nd Stage, Near Ragigudda Metro Station, Bengaluru – 560041.",
+    workLocation = "Accenlearn at 23, 23rd Main, 5th Cross St, 2nd Phase, J. P. Nagar, Bengaluru, Karnataka 560041.",
     fixedCompensation = letterType === "full_time" ? "15,000" : "12,500",
     incentive = "10,000",
     monthlyTargets = "target to be confirmed by management",
@@ -346,7 +346,7 @@ async function generateOfferLetterPDFBuffer(details) {
 
   drawHeading("Engagement");
   drawParagraph(
-    `You are ${letterType === "full_time" ? "employed" : "engaged"} by the Company in the role of ${designation} in the ${department} department with Accenlearn at 5th floor, Primehub Building, JP Nagar 2nd Phase, 2nd Stage, Near Ragigudda Metro Station, Bengaluru – 560041.`
+    `You are ${letterType === "full_time" ? "employed" : "engaged"} by the Company in the role of ${designation} in the ${department} department with Accenlearn at 23, 23rd Main, 5th Cross St, 2nd Phase, J. P. Nagar, Bengaluru, Karnataka 560041.`
   );
 
   drawHeading("Period of Service");
@@ -717,7 +717,7 @@ async function sendOfferLetterEmail(details) {
             Warm regards,<br/>
             <strong>Human Resources Department</strong><br/>
             Accenlearn Solutions<br/>
-            <span style="color: #64748b; font-size: 12px;">5th floor, Primehub Building, JP Nagar 2nd Phase, Bengaluru – 560041</span>
+            <span style="color: #64748b; font-size: 12px;">23, 23rd Main, 5th Cross St, 2nd Phase, J. P. Nagar, Bengaluru, Karnataka 560041</span>
           </p>
         </div>
 
@@ -779,7 +779,7 @@ async function sendOfferLetterEmail(details) {
     workLocation:
       workLocation ||
       details.workLocation ||
-      "Accenlearn at 5th floor, Primehub Building, JP Nagar 2nd Phase, 2nd Stage, Near Ragigudda Metro Station, Bengaluru – 560041.",
+      "Accenlearn at 23, 23rd Main, 5th Cross St, 2nd Phase, J. P. Nagar, Bengaluru, Karnataka 560041.",
     fixedCompensation: fixedLabel,
     incentive: incLabel,
     internshipDuration,

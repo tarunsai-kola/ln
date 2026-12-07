@@ -106,7 +106,7 @@ export default function App() {
     ccEmail: "hr@growmoresolutions.net",
     customNotes: "",
     workLocation:
-      "Grow More Solutions at 5th floor, Primehub Building, JP Nagar 2nd Phase, 2nd Stage, Near Ragigudda Metro Station, Bengaluru – 560041.",
+      "Grow More Solutions at 23, 23rd Main, 5th Cross St, 2nd Phase, J. P. Nagar, Bengaluru, Karnataka 560041.",
     sentBy: "Grow More HR Team",
   });
 
@@ -1248,7 +1248,7 @@ Full Terms and Annexure-A apply as per Grow More Solutions corporate policy.`;
                       Engagement
                     </h4>
                     <p className="text-xs">
-                      You are {letterType === "full_time" ? "employed" : "engaged"} by the Company in the role of <strong>{formData.designation}</strong> in the <span className="bg-blue-50 font-bold px-1 py-0.5 rounded border border-blue-100 text-[#0c1c38]">{formData.department}</span> department with Grow More Solutions at 5th floor, Primehub Building, JP Nagar 2nd Phase, 2nd Stage, Near Ragigudda Metro Station, Bengaluru – 560041.
+                      You are {letterType === "full_time" ? "employed" : "engaged"} by the Company in the role of <strong>{formData.designation}</strong> in the <span className="bg-blue-50 font-bold px-1 py-0.5 rounded border border-blue-100 text-[#0c1c38]">{formData.department}</span> department with Grow More Solutions at 23, 23rd Main, 5th Cross St, 2nd Phase, J. P. Nagar, Bengaluru, Karnataka 560041.
                     </p>
                   </div>
 

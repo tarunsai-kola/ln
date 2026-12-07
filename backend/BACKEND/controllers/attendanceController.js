@@ -52,8 +52,8 @@ exports.markAttendance = async (req, res) => {
     if (exists) return res.status(400).json({ error: "Already marked today" });
 
     // Office location (configurable in .env)
-    const officeLat = parseFloat(process.env.OFFICE_LAT) || 12.9716;
-    const officeLng = parseFloat(process.env.OFFICE_LNG) || 77.5946;
+    const officeLat = parseFloat(process.env.OFFICE_LAT) || 12.9130045;
+    const officeLng = parseFloat(process.env.OFFICE_LNG) || 77.5870797;
     const attendanceRadiusMeters = parseFloat(process.env.ATTENDANCE_RADIUS_METERS) || 10;
 
     const distance = getDistance(lat, lng, officeLat, officeLng);
