@@ -11,6 +11,10 @@ import ExecutiveDirectorImage from '../../assets/LeaderShip/executivedirector.pn
 import MarketingHeadImage from '../../assets/LeaderShip/marketing-head.png';
 import KrupakaranImage from '../../assets/LeaderShip/krupakaran.png';
 import SumanImage from '../../assets/LeaderShip/suman.png';
+import AravindImage from '../../assets/LeaderShip/aravind.png';
+import TarunImage from '../../assets/Mentor/tarun.png';
+import ShameerImage from '../../assets/image.png';
+import RajuImage from '../../assets/LeaderShip/raju.png';
 
 const Leadership = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -60,6 +64,34 @@ const Leadership = () => {
             role: "Executive Director",
             shortResponsibility: "Leads overarching strategy and operational framework to foster a high-performance culture.",
             responsibility: "Leads the organization's overarching strategy and operational framework to foster a high-performance culture across all departments. Drives sustainable growth through visionary leadership and ensures the mission of empowerment is achieved. Ensures that every team member is aligned with core values and strategic business objectives. Works to create a collaborative ecosystem that inspires professional excellence and development. Oversees high-level decision-making and resource management to optimize organizational performance."
+        },
+        {
+            image: AravindImage,
+            name: "ARAVIND",
+            role: "Operations Manager",
+            shortResponsibility: "Leads daily operational workflows, team coordination, and resource execution to ensure seamless program delivery.",
+            responsibility: "Leads day-to-day operational workflows, cross-team coordination, and resource planning to ensure smooth and timely program execution across Accenlearn. Streamlines internal processes and administrative operations to maximize efficiency, quality, and learner satisfaction. Collaborates closely with technical, academic, and support teams to uphold high operational standards and deliver consistent organizational excellence."
+        },
+        {
+            image: TarunImage,
+            name: "TARUN SAI",
+            role: "Full Stack & AI Developer",
+            shortResponsibility: "Architects full-stack MERN web platforms and intelligent AI integrations powering Accenlearn's digital ecosystem.",
+            responsibility: "Builds and maintains scalable full-stack web applications, internal portals, and APIs using the MERN stack alongside intelligent AI-driven workflows. Bridges modern frontend engineering with resilient backend infrastructure to deliver seamless user experiences for learners, mentors, and operations teams. Continuously optimizes platform performance, automation, and product reliability across Accenlearn's digital ecosystem."
+        },
+        {
+            image: ShameerImage,
+            name: "Mr. SHAMEER PIYARELAL",
+            role: "Technical Advisor",
+            shortResponsibility: "Advises on AI, Data Intelligence, and enterprise architecture with 10+ years of industry leadership at LENNOZ TECH.",
+            responsibility: "Provides strategic technical advisory in Artificial Intelligence, Data Intelligence, and enterprise system design backed by 10+ years of industry experience as Executive Manager at LENNOZ TECH. Guides curriculum alignment with real-world data engineering and AI practices so learners master production-ready skills. Mentors technical teams on scalable architectures, analytical workflows, and emerging industry standards."
+        },
+        {
+            image: RajuImage,
+            name: "RAJU",
+            role: "BDA Manager",
+            shortResponsibility: "Leads business development, strategic partnerships, and learner enrollment initiatives to drive growth.",
+            responsibility: "Spearheads business development strategies, institutional outreach, and client relationship management across Accenlearn. Guides learners in selecting career-aligned training and internship pathways while building lasting academic and corporate partnerships. Focuses on achieving sustainable growth targets, mentoring BDA associates, and expanding Accenlearn's national footprint."
         },
         // {
         //     image: MarketingHeadImage,

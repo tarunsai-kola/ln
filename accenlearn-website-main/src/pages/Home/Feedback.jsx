@@ -150,7 +150,7 @@ const Feedback = () => {
     e.preventDefault();
     e.stopPropagation(); // Prevent swiper from moving
     if (url === "#" || !url) return;
-    
+
     // On mobile/tablet (less than lg breakpoint), navigate to full page
     if (windowWidth < 1024) {
       navigate("/preview", { state: { url, title, student } });
@@ -207,10 +207,10 @@ const Feedback = () => {
                   <p className="text-sm font-bold text-secondary uppercase tracking-widest mt-2">{selectedQuote.role}</p>
                 </div>
                 <div className="ml-auto opacity-10">
-                   <FaQuoteLeft size={60} />
+                  <FaQuoteLeft size={60} />
                 </div>
               </div>
-              
+
               <div className="bg-gray-50/50 p-8 rounded-3xl border border-gray-100 relative">
                 <p className="text-gray-800 text-lg md:text-xl leading-relaxed italic font-medium relative z-10">
                   "{selectedQuote.quote}"
@@ -221,7 +221,7 @@ const Feedback = () => {
                 <span className="text-[10px] font-black text-primary/40 uppercase tracking-[0.3em]">
                   Verified Student Feedback
                 </span>
-                <button 
+                <button
                   onClick={() => setIsQuoteModalOpen(false)}
                   className="px-8 py-3 bg-primary text-white font-black text-xs rounded-xl shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all uppercase tracking-widest"
                 >
@@ -243,9 +243,8 @@ const Feedback = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start mt-4 transition-all duration-500 ease-in-out">
         {/* Left Side: Testimonial Section */}
-        <div className={`w-full transition-all duration-500 ease-in-out ${
-          previewDoc ? "lg:col-span-7" : "lg:col-span-12 max-w-6xl mx-auto"
-        }`}>
+        <div className={`w-full transition-all duration-500 ease-in-out ${previewDoc ? "lg:col-span-7" : "lg:col-span-12 max-w-6xl mx-auto"
+          }`}>
           {previewDoc ? (
             // Show only the selected student's feedback when a document is being previewed
             <div className="animate__animated animate__fadeIn h-full">
@@ -306,11 +305,10 @@ const Feedback = () => {
                       <div className="flex flex-nowrap gap-2 md:gap-3 pt-2">
                         <button
                           onClick={(e) => handleDocClick(e, item.certificateUrl, "Certificate of Achievement", item.name)}
-                          className={`flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 px-2 py-3 md:py-3.5 rounded-xl md:rounded-2xl text-[9px] md:text-xs font-black transition-all duration-300 border ${
-                            previewDoc?.url === item.certificateUrl
-                              ? "bg-primary text-white border-primary shadow-lg shadow-primary/20 scale-[1.02]"
-                              : "bg-white text-primary border-primary/10 hover:border-primary/30 hover:shadow-md"
-                          } whitespace-nowrap uppercase tracking-wider`}
+                          className={`flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 px-2 py-3 md:py-3.5 rounded-xl md:rounded-2xl text-[9px] md:text-xs font-black transition-all duration-300 border ${previewDoc?.url === item.certificateUrl
+                            ? "bg-primary text-white border-primary shadow-lg shadow-primary/20 scale-[1.02]"
+                            : "bg-white text-primary border-primary/10 hover:border-primary/30 hover:shadow-md"
+                            } whitespace-nowrap uppercase tracking-wider`}
                         >
                           <FaCertificate className="text-xs md:text-sm" />
                           CERTIFICATE
@@ -349,7 +347,7 @@ const Feedback = () => {
                         <p className="text-gray-700 text-sm md:text-base lg:text-lg leading-relaxed italic font-medium line-clamp-5 flex-grow">
                           "{item.quote}"
                         </p>
-                        <button 
+                        <button
                           onClick={(e) => openQuoteModal(e, item)}
                           className="mt-4 text-primary font-bold text-xs hover:underline flex items-center gap-1 transition-all w-fit relative z-30"
                         >
@@ -386,11 +384,10 @@ const Feedback = () => {
                         <div className="flex flex-nowrap gap-2 pt-2">
                           <button
                             onClick={(e) => handleDocClick(e, item.certificateUrl, "Certificate of Achievement", item.name)}
-                            className={`flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 px-2 py-3 rounded-xl text-[9px] md:text-[10px] font-black transition-all duration-300 border ${
-                              previewDoc?.url === item.certificateUrl
-                                ? "bg-primary text-white border-primary shadow-lg shadow-primary/20 scale-[1.02]"
-                                : "bg-primary/5 text-primary border-primary/10 hover:bg-primary hover:text-white"
-                            } whitespace-nowrap uppercase tracking-wider`}
+                            className={`flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 px-2 py-3 rounded-xl text-[9px] md:text-[10px] font-black transition-all duration-300 border ${previewDoc?.url === item.certificateUrl
+                              ? "bg-primary text-white border-primary shadow-lg shadow-primary/20 scale-[1.02]"
+                              : "bg-primary/5 text-primary border-primary/10 hover:bg-primary hover:text-white"
+                              } whitespace-nowrap uppercase tracking-wider`}
                           >
                             <FaCertificate className="text-xs" />
                             CERTIFICATE
@@ -411,13 +408,13 @@ const Feedback = () => {
             <div className="bg-white rounded-[2.5rem] border border-gray-100 shadow-2xl p-6 h-[600px] flex flex-col relative">
               {/* Controls */}
               <div className="absolute -top-3 -left-3 flex gap-2 z-30">
-                <button 
+                <button
                   onClick={() => setPreviewDoc(null)}
                   className="h-10 w-10 rounded-full bg-white shadow-lg border border-gray-100 flex items-center justify-center text-gray-400 hover:text-red-500 transition-colors"
                 >
                   <FaTimes size={14} />
                 </button>
-                <button 
+                <button
                   onClick={handleFullScreen}
                   className="h-10 w-10 rounded-full bg-white shadow-lg border border-gray-100 flex items-center justify-center text-gray-400 hover:text-primary transition-colors"
                   title="Open in Full Page"
@@ -443,11 +440,11 @@ const Feedback = () => {
 
               {/* Image Display Area */}
               <div className="flex-grow bg-gray-50 rounded-2xl overflow-hidden relative group/viewer flex items-center justify-center border-2 border-dashed border-gray-200">
-                <div 
+                <div
                   key={previewDoc.url}
                   className="w-full h-full p-4 animate__animated animate__fadeIn animate__faster"
                 >
-                   <Image
+                  <Image
                     src={previewDoc.url}
                     alt="Preview"
                     className="w-full h-full object-contain rounded-lg shadow-lg"
@@ -463,13 +460,13 @@ const Feedback = () => {
 
               {/* Viewer Footer */}
               <div className="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
-                 <span className="text-[10px] font-black text-gray-300 uppercase tracking-widest">
-                   AccenLearn Verification Portal
-                 </span>
-                 <div className="flex gap-1">
-                    <div className="h-1.5 w-1.5 rounded-full bg-secondary animate-pulse"></div>
-                    <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse [animation-delay:0.2s]"></div>
-                 </div>
+                <span className="text-[10px] font-black text-gray-300 uppercase tracking-widest">
+                  AccenLearn Verification Portal
+                </span>
+                <div className="flex gap-1">
+                  <div className="h-1.5 w-1.5 rounded-full bg-secondary animate-pulse"></div>
+                  <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse [animation-delay:0.2s]"></div>
+                </div>
               </div>
             </div>
           </div>

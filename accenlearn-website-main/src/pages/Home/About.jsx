@@ -15,29 +15,29 @@ import { FaCheckCircle } from "react-icons/fa";
 
 const About = () => {
   return (
-    <section 
+    <section
       className="w-full py-20 relative overflow-hidden bg-cover bg-center bg-no-repeat bg-fixed contrast-125"
       style={{ backgroundImage: `url(${aboutBgImg})` }}
     >
-      
+
       {/* Decorative Blur Elements (keeping these for extra flavor) */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-blue-400/10 rounded-full mix-blend-multiply filter blur-3xl opacity-50 -translate-x-1/2 -translate-y-1/2"></div>
       <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-400/10 rounded-full mix-blend-multiply filter blur-3xl opacity-50 translate-x-1/3 translate-y-1/3"></div>
 
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Top Storytelling Section */}
         <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-12 lg:gap-8 items-center mb-24">
-          
+
           {/* Left: The Story */}
           <div className="flex flex-col space-y-8 pr-0 lg:pr-12">
             <div>
               <p className="text-blue-600 font-bold uppercase tracking-wider text-sm mb-3">About Us</p>
               <h2 className="text-4xl md:text-5xl font-semibold text-slate-900 leading-tight">
-                Transforming education <br/> into <span className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">successful careers.</span>
+                Transforming education <br /> into <span className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">successful careers.</span>
               </h2>
             </div>
-            
+
             <div className="text-slate-600 text-lg leading-relaxed space-y-6">
               <p>
                 Accenlearn is a dynamic ed-tech platform dedicated to bridging the gap between classroom learning and real-world industry needs. We do this by offering practical skills, internships, and personalized career guidance.
@@ -49,7 +49,7 @@ const About = () => {
                 Our career-focused programs combine expert-led training with real-world projects to prepare learners for successful careers.
               </p>
             </div>
-            
+
 
           </div>
 
@@ -59,12 +59,12 @@ const About = () => {
             <div className="absolute right-0 top-0 w-full h-[85%] rounded-3xl overflow-hidden shadow-2xl border-4 border-white z-10">
               <img src={collabImg} alt="Students Collaborating" className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
             </div>
-            
+
             {/* Secondary Image */}
             <div className="absolute -left-12 bottom-0 w-[65%] h-[60%] rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.15)] border-4 border-white z-20">
               <img src={mentorImg} alt="Tech Mentor" className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" />
             </div>
-            
+
             {/* Decorative Dot Grid */}
             <div className="absolute -bottom-10 -right-10 w-40 h-40 opacity-30 z-0" style={{ backgroundImage: 'radial-gradient(#2563eb 2px, transparent 2px)', backgroundSize: '20px 20px' }}></div>
           </div>
@@ -72,7 +72,7 @@ const About = () => {
 
         {/* Bottom Section: Features (Bento Boxes) */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          
+
           {/* LEFT BOX: Our Strengths */}
           <div className="lg:col-span-2 bg-white/60 backdrop-blur-xl rounded-[32px] p-8 sm:p-10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-200/60 transition-transform duration-300 hover:-translate-y-1">
             <h3 className="text-2xl font-bold mb-8 text-slate-900">
@@ -87,7 +87,7 @@ const About = () => {
                   <h4 className="font-bold text-white text-lg leading-tight">Explore Industry-Leading Courses</h4>
                 </div>
               </div>
-              
+
               {/* Card 2 */}
               <div className="relative h-48 rounded-2xl overflow-hidden group shadow-sm hover:shadow-lg transition-all cursor-pointer">
                 <img src={strengthExpertsImg} alt="Experts" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
@@ -139,7 +139,7 @@ const About = () => {
               })}
             </div>
           </div>
-          
+
         </div>
       </div>
     </section>

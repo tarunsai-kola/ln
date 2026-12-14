@@ -117,7 +117,7 @@ const STORY_STEPS = [
 
 const JobReadiness = () => {
   return (
-    <section 
+    <section
       className="relative w-full py-16 sm:py-24 lg:py-28 overflow-hidden bg-cover bg-center bg-no-repeat bg-fixed"
       style={{ backgroundImage: `url(${sectionBg})` }}
     >
@@ -129,7 +129,7 @@ const JobReadiness = () => {
       <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-purple-500/10 rounded-full filter blur-[120px] pointer-events-none"></div>
 
       <div className="relative mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8 flex flex-col gap-10 sm:gap-14 z-10 text-white">
-        
+
         {/* Section Header */}
         <div data-aos="fade-up" className="text-center max-w-3xl mx-auto flex flex-col items-center gap-3 sm:gap-4">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
@@ -165,7 +165,7 @@ const JobReadiness = () => {
 
         {/* 8-Card Storyboard: 4 cards on Row 1 + 4 cards on Row 2 */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 items-stretch">
-          
+
           {/* Chapters 1 to 7 */}
           {STORY_STEPS.map((step, idx) => {
             const Icon = step.icon;
@@ -182,14 +182,14 @@ const JobReadiness = () => {
                   alt={step.title}
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
-                
+
                 {/* Layered Gradient Backdrop so the background image is visible while text stays 100% readable */}
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/92 to-slate-900/75 backdrop-blur-[1px]"></div>
                 <div className={`absolute inset-0 bg-gradient-to-br ${step.accentGradient} opacity-20 group-hover:opacity-30 transition-opacity`}></div>
 
                 {/* Card Content Layer */}
                 <div className="relative z-10 p-5 sm:p-6 flex flex-col flex-grow justify-between gap-4 h-full">
-                  
+
                   {/* Top Meta Header */}
                   <div className="flex items-center justify-between gap-2 pb-1">
                     {/* Unified Integrated Glass Capsule Chip */}
@@ -255,7 +255,7 @@ const JobReadiness = () => {
 
             {/* Card Content Layer */}
             <div className="relative z-10 p-5 sm:p-6 flex flex-col flex-grow justify-between gap-4 h-full">
-              
+
               {/* Top Meta Header */}
               <div className="flex items-center justify-between gap-2 pb-1">
                 {/* Unified Integrated Glass Capsule Chip */}

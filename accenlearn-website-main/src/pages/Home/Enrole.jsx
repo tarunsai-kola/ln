@@ -43,8 +43,8 @@ const Enrole = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-        
-      
+
+
         <div className="relative">
           <div className="lg:sticky lg:top-24">
             <img
@@ -55,7 +55,7 @@ const Enrole = () => {
           </div>
         </div>
 
-       
+
         <div className="flex gap-4 overflow-hidden lg:flex-row flex-col">
           {STEPS.map((step, index) => {
             const isOpen = activeIndex === index;
@@ -67,18 +67,18 @@ const Enrole = () => {
                 onClick={() => setActiveIndex(index)}
                 className={`cursor-pointer lg:h-[320px] h-full rounded-2xl border transition-all duration-500
                   ${isOpen
-                  ? "lg:w-[60%] w-full bg-primary/5 border-primary shadow-xl"
-                  : "lg:w-[10%] w-full bg-white border-gray-200 hover:shadow-md"}
+                    ? "lg:w-[60%] w-full bg-primary/5 border-primary shadow-xl"
+                    : "lg:w-[10%] w-full bg-white border-gray-200 hover:shadow-md"}
                 `}
               >
                 <div className="h-full flex flex-col p-4">
-                  
-                
+
+
                   <span className={`h-10 w-10 mb-4 rounded-full bg-gradient-to-br from-primary to-secondary text-white flex items-center justify-center font-semibold ${isNext ? "animate-blink shadow-[0_0_15px_rgba(124,207,0,0.5)]" : ""}`}>
                     {String(index + 1).padStart(2, "0")}
                   </span>
 
-                
+
                   <h3
                     className={`title_text !text-lg !text-primary transition-all
                       ${!isOpen ? "lg:rotate-90 origin-left whitespace-nowrap" : ""}

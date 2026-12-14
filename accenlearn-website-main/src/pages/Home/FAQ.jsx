@@ -172,7 +172,7 @@ const FAQ = () => {
                   <span>{selectedDomain}</span>
                   <IoChevronDown size={24} className={`text-primary transition-transform duration-300 ${isDropdownOpen ? 'rotate-180' : ''}`} />
                 </button>
-                
+
                 {isDropdownOpen && (
                   <div className="absolute z-50 w-full mt-2 bg-white border border-gray-100 rounded-2xl shadow-xl max-h-80 overflow-y-auto py-2 custom-scrollbar">
                     {Object.keys(FAQ_DATA).map((domain) => (
@@ -199,8 +199,8 @@ const FAQ = () => {
               {FAQ_DATA[selectedDomain].map((faq, index) => {
                 const isOpen = activeIndex === index;
                 return (
-                  <div 
-                    key={index} 
+                  <div
+                    key={index}
                     className={`border rounded-2xl overflow-hidden transition-all duration-300 bg-white ${isOpen ? 'ring-1 ring-primary/20 border-primary/20 shadow-md' : 'border-gray-100 hover:border-gray-300 hover:shadow-sm'}`}
                   >
                     <button
@@ -214,7 +214,7 @@ const FAQ = () => {
                         <IoChevronDown size={18} />
                       </div>
                     </button>
-                    <div 
+                    <div
                       className={`overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-96 opacity-100 pb-6 px-5 sm:px-6' : 'max-h-0 opacity-0 px-5 sm:px-6'}`}
                     >
                       <p className="text-gray-600 text-base leading-relaxed border-t border-gray-100 pt-4">
@@ -232,11 +232,11 @@ const FAQ = () => {
             <div className="relative group max-w-md mx-auto lg:max-w-none">
               {/* Decorative Background Elements */}
               <div className="absolute -inset-4 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-[3rem] blur-2xl group-hover:blur-3xl transition-all duration-500"></div>
-              
+
               <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-4 sm:border-[6px] border-white bg-white">
-                <img 
-                  src={FAQImg} 
-                  alt="Students and Mentor" 
+                <img
+                  src={FAQImg}
+                  alt="Students and Mentor"
                   className="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-gray-900/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
