@@ -65,10 +65,17 @@ const Leadership = () => {
             shortResponsibility: "Leads overarching strategy and operational framework to foster a high-performance culture.",
             responsibility: "Leads the organization's overarching strategy and operational framework to foster a high-performance culture across all departments. Drives sustainable growth through visionary leadership and ensures the mission of empowerment is achieved. Ensures that every team member is aligned with core values and strategic business objectives. Works to create a collaborative ecosystem that inspires professional excellence and development. Oversees high-level decision-making and resource management to optimize organizational performance."
         },
+         {
+            image: ShameerImage,
+            name: "Mr. SHAMEER PIYARELAL",
+            role: "Technical Advisor",
+            shortResponsibility: "Advises on AI, Data Intelligence, and enterprise architecture with 10+ years of industry leadership at LENNOZ TECH.",
+            responsibility: "Provides strategic technical advisory in Artificial Intelligence, Data Intelligence, and enterprise system design backed by 10+ years of industry experience as Executive Manager at LENNOZ TECH. Guides curriculum alignment with real-world data engineering and AI practices so learners master production-ready skills. Mentors technical teams on scalable architectures, analytical workflows, and emerging industry standards."
+        },
         {
             image: AravindImage,
-            name: "ARAVIND",
-            role: "Operations Manager",
+            name: "ARAVIND RAVI",
+            role: "Operational Manager",
             shortResponsibility: "Leads daily operational workflows, team coordination, and resource execution to ensure seamless program delivery.",
             responsibility: "Leads day-to-day operational workflows, cross-team coordination, and resource planning to ensure smooth and timely program execution across Accenlearn. Streamlines internal processes and administrative operations to maximize efficiency, quality, and learner satisfaction. Collaborates closely with technical, academic, and support teams to uphold high operational standards and deliver consistent organizational excellence."
         },
@@ -79,13 +86,7 @@ const Leadership = () => {
             shortResponsibility: "Architects full-stack MERN web platforms and intelligent AI integrations powering Accenlearn's digital ecosystem.",
             responsibility: "Builds and maintains scalable full-stack web applications, internal portals, and APIs using the MERN stack alongside intelligent AI-driven workflows. Bridges modern frontend engineering with resilient backend infrastructure to deliver seamless user experiences for learners, mentors, and operations teams. Continuously optimizes platform performance, automation, and product reliability across Accenlearn's digital ecosystem."
         },
-        {
-            image: ShameerImage,
-            name: "Mr. SHAMEER PIYARELAL",
-            role: "Technical Advisor",
-            shortResponsibility: "Advises on AI, Data Intelligence, and enterprise architecture with 10+ years of industry leadership at LENNOZ TECH.",
-            responsibility: "Provides strategic technical advisory in Artificial Intelligence, Data Intelligence, and enterprise system design backed by 10+ years of industry experience as Executive Manager at LENNOZ TECH. Guides curriculum alignment with real-world data engineering and AI practices so learners master production-ready skills. Mentors technical teams on scalable architectures, analytical workflows, and emerging industry standards."
-        },
+       
         {
             image: RajuImage,
             name: "RAJU",
