@@ -123,6 +123,19 @@ const Mentor = () => {
                 ]
             }
         },
+        {
+            image: IMAGE_HELPER.MENTOR_ANANDHA,
+            name: "Anandha Kumar",
+            role: "Artificial Intelligence and Data Science",
+            domainSpecialist: "Artificial Intelligence and Data Science",
+            qualification: "B.Tech",
+            worksAt: "CTS",
+            profileDetails: {
+                education: [
+                    "B.Tech in Artificial Intelligence and Data Science"
+                ]
+            }
+        },
         // {
         //     image: IMAGE_HELPER.MENTOR_ARJUN,
         //     name: "Arjun",
@@ -202,6 +215,11 @@ const Mentor = () => {
                                                     Designation: <span className="text-secondary">{mentor.designation}</span>
                                                 </p>
                                             )}
+                                            {mentor.qualification && (
+                                                <p className="text-primary font-bold text-[10px] md:text-xs">
+                                                    Qualification: <span className="text-secondary">{mentor.qualification}</span>
+                                                </p>
+                                            )}
                                             {mentor.worksAt && (
                                                 <p className="text-primary font-bold text-[10px] md:text-xs">
                                                     Working at: <span className="text-secondary">{mentor.worksAt}</span>
@@ -265,6 +283,9 @@ const Mentor = () => {
                                     <p className="text-secondary font-black uppercase tracking-wider text-[10px] mb-1">{selectedMentor.domainSpecialist}</p>
                                     {selectedMentor.designation && (
                                         <p className="text-primary font-bold text-xs">Designation: <span className="text-secondary">{selectedMentor.designation}</span></p>
+                                    )}
+                                    {selectedMentor.qualification && (
+                                        <p className="text-primary font-bold text-xs">Qualification: <span className="text-secondary">{selectedMentor.qualification}</span></p>
                                     )}
                                     {selectedMentor.worksAt && (
                                         <p className="text-primary font-bold text-xs">Working at: <span className="text-secondary">{selectedMentor.worksAt}</span></p>

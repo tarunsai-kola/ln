@@ -9,8 +9,6 @@ import TechnicalCooImage from '../../assets/LeaderShip/technical-advisor-coo.png
 import TechnicalAdvisorImage from '../../assets/LeaderShip/technical-advisor.png';
 import ExecutiveDirectorImage from '../../assets/LeaderShip/executivedirector.png';
 import MarketingHeadImage from '../../assets/LeaderShip/marketing-head.png';
-import AnjaliAImage from '../../assets/LeaderShip/anjali-a.png';
-import ThilakImage from '../../assets/LeaderShip/thilak-kumar.png';
 import KrupakaranImage from '../../assets/LeaderShip/krupakaran.png';
 import SumanImage from '../../assets/LeaderShip/suman.png';
 
@@ -62,20 +60,6 @@ const Leadership = () => {
             role: "Executive Director",
             shortResponsibility: "Leads overarching strategy and operational framework to foster a high-performance culture.",
             responsibility: "Leads the organization's overarching strategy and operational framework to foster a high-performance culture across all departments. Drives sustainable growth through visionary leadership and ensures the mission of empowerment is achieved. Ensures that every team member is aligned with core values and strategic business objectives. Works to create a collaborative ecosystem that inspires professional excellence and development. Oversees high-level decision-making and resource management to optimize organizational performance."
-        },
-        {
-            image: AnjaliAImage,
-            name: "Anjali A",
-            role: "Head of IT & Web Developer",
-            shortResponsibility: "Architects robust digital infrastructure and develops innovative web solutions for a global community.",
-            responsibility: "Architects and maintains robust digital infrastructure while prioritizing a world-class user experience for the global community. Develops innovative web solutions that integrate seamlessly with learning platforms to ensure reliability. Leverages modern technologies to ensure the digital ecosystem remains secure, scalable, and intuitive. Creates a seamless technological bridge between educational content and end-users. Manages technical deployments and platform updates to enhance system efficiency."
-        },
-        {
-            image: ThilakImage,
-            name: "Thilak kumar.S",
-            role: "Business Development Head",
-            shortResponsibility: "Spearheads strategic business initiatives and market analysis to identify new growth opportunities.",
-            responsibility: "Spearheads strategic business initiatives and market analysis to identify new growth opportunities for the organization. Enhances the global footprint through innovative partnership models and sustainable business strategies. Leverages expertise in market penetration and relationship management to deliver value to partners. Builds strong foundations that support the long-term vision of educational accessibility. Identifies and cultivates strategic alliances to expand the reach of educational programs."
         },
         // {
         //     image: MarketingHeadImage,

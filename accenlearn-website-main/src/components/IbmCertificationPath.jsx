@@ -9,7 +9,7 @@ const IbmCertificationPath = () => {
         <p className="text-lg text-slate-600 mb-12 font-medium">Why and how to get certified.</p>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-8 items-stretch">
-          
+
           {/* Left Panel */}
           <div className="bg-slate-50 rounded-[32px] p-8 md:p-10 border border-slate-200 shadow-sm flex flex-col justify-between h-full">
             <div>
@@ -37,7 +37,7 @@ const IbmCertificationPath = () => {
               <p className="text-slate-600 text-[15px] mb-6 font-medium">
                 Attend a short online exam to qualify for the official IBM certificate.
               </p>
-              
+
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
                   <span className="font-bold text-slate-900 text-[15px]">Exam Duration:</span>
@@ -53,20 +53,20 @@ const IbmCertificationPath = () => {
 
           {/* Right Panel */}
           <div className="bg-[#0a0a1e] rounded-[32px] p-8 md:p-12 flex items-center justify-center relative overflow-hidden shadow-2xl border border-slate-800 h-full">
-             <div className="absolute top-0 right-0 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
-             <div className="absolute bottom-0 left-0 w-80 h-80 bg-indigo-600/10 rounded-full blur-3xl -ml-20 -mb-20"></div>
-             
-             <div className="relative z-10 w-full max-w-[500px]">
-                {/* Badge */}
-                <div className="absolute -top-4 -right-2 md:right-4 bg-[#0a0a1e] text-white text-[11px] font-bold px-4 py-2.5 rounded-full border border-slate-700 shadow-xl flex items-center gap-2 z-20">
-                  <div className="w-2 h-2 rounded-full bg-blue-500"></div>
-                  DEMO CERTIFICATE
-                </div>
-                {/* Image */}
-                <div className="rounded-xl overflow-hidden shadow-2xl relative z-10 bg-white border-[6px] border-white">
-                  <img src="/image.png" alt="IBM Certificate" className="w-full h-auto scale-[1.06]" />
-                </div>
-             </div>
+            <div className="absolute top-0 right-0 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
+            <div className="absolute bottom-0 left-0 w-80 h-80 bg-indigo-600/10 rounded-full blur-3xl -ml-20 -mb-20"></div>
+
+            <div className="relative z-10 w-full max-w-[500px]">
+              {/* Badge */}
+              <div className="absolute -top-4 -right-2 md:right-4 bg-[#0a0a1e] text-white text-[11px] font-bold px-4 py-2.5 rounded-full border border-slate-700 shadow-xl flex items-center gap-2 z-20">
+                <div className="w-2 h-2 rounded-full bg-blue-500"></div>
+                DEMO CERTIFICATE
+              </div>
+              {/* Image */}
+              <div className="rounded-xl overflow-hidden shadow-2xl relative z-10 bg-white border-[6px] border-white">
+                <img src="/image.png" alt="IBM Certificate" className="w-full h-auto scale-[1.06]" />
+              </div>
+            </div>
           </div>
 
         </div>

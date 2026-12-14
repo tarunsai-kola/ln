@@ -36,6 +36,11 @@ export const getStaticRoutes = () => {
       changefreq: "weekly",
     },
     {
+      path: "/internship-apply",
+      priority: "0.9",
+      changefreq: "weekly",
+    },
+    {
       path: "/contact",
       priority: "0.8",
       changefreq: "monthly",

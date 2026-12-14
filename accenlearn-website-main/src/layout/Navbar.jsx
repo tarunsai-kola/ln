@@ -7,7 +7,7 @@ import AdvancedApplyPopup from "../components/AdvancedApplyPopup";
 
 const NAV_LINKS = [
   {
-    name: "Tech/IT Programs", 
+    name: "Tech/IT Programs",
     path: "/programs/tech-it",
     subItems: [
       { name: "Artificial Intelligence", path: "/programs/tech/artificial-intelligence" },
@@ -48,21 +48,17 @@ const NAV_LINKS = [
       { name: "Medical Coding", path: "/programs/medical/medical-coding" }
     ]
   },
-  { 
-    name: "Our Team", 
+  {
+    name: "Our Team",
     subItems: [
       { name: "Mentor", path: "/mentor" },
       { name: "Leadership", path: "/leadership" },
       { name: "Collaboration", path: "/collaboration" }
     ]
   },
-  { 
-    name: "Resources", 
-    subItems: [
-      { name: "Blogs", path: "/resources/blogs" },
-      { name: "FAQ", path: "/resources/faq" },
-      { name: "Resume Templates", path: "/resources/resume-templates" }
-    ]
+  {
+    name: "Internship",
+    path: "/internship-apply",
   },
   { name: "Alumni", path: "/alumni" },
   { name: "Contact", path: "/contact" },
@@ -93,21 +89,20 @@ const Navbar = () => {
   };
 
   const isTechPage = location.pathname === "/programs/tech-it" || location.pathname === "/programs/management" || location.pathname === "/programs/medical";
-  
+
   const textColor = "text-slate-800 hover:text-blue-600";
   const loginTextColor = "text-slate-800 hover:text-blue-600";
   const underlineBg = "bg-blue-600";
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ease-out select-none bg-[rgba(255,255,255,0.92)] backdrop-blur-md ${
-        isScrolled
-          ? "py-3 shadow-md border-b border-gray-200"
-          : "py-5 shadow-sm border-b border-transparent"
-      }`}
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ease-out select-none bg-[rgba(255,255,255,0.92)] backdrop-blur-md ${isScrolled
+        ? "py-3 shadow-md border-b border-gray-200"
+        : "py-5 shadow-sm border-b border-transparent"
+        }`}
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 xl:gap-8">
-        
+
         {/* Logo */}
         <div className="shrink-0 flex items-center">
           <Link to="/" className="focus:outline-none flex items-center group">
@@ -137,7 +132,7 @@ const Navbar = () => {
                     <span className={`absolute bottom-[-4px] left-0 w-full h-[2px] ${underlineBg} rounded-full origin-left transition-transform duration-200 scale-x-0 group-hover:scale-x-100`} />
                   </div>
                 )}
-                
+
                 {/* Dropdown Menu */}
                 <div className="absolute top-full left-0 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
                   <div className={`bg-white shadow-[0_10px_40px_rgba(0,0,0,0.08)] border border-slate-100 py-2 overflow-hidden ${item.subItems.length > 8 ? 'w-[36rem] grid grid-cols-2' : 'w-72'}`}>
@@ -147,11 +142,10 @@ const Navbar = () => {
                         <Link
                           key={subItem.name}
                           to={subItem.path}
-                          className={`block px-5 py-3 text-sm font-bold transition-all border-l-4 ${
-                            isActive
-                              ? "border-[#8cc63f] text-[#8cc63f] bg-slate-100/80"
-                              : "border-transparent text-slate-700 hover:border-[#8cc63f] hover:text-[#8cc63f] hover:bg-slate-50"
-                          }`}
+                          className={`block px-5 py-3 text-sm font-bold transition-all border-l-4 ${isActive
+                            ? "border-[#8cc63f] text-[#8cc63f] bg-slate-100/80"
+                            : "border-transparent text-slate-700 hover:border-[#8cc63f] hover:text-[#8cc63f] hover:bg-slate-50"
+                            }`}
                         >
                           {subItem.name}
                         </Link>

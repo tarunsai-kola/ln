@@ -221,6 +221,7 @@ app.use("/api", microCertRoutes);
 
 app.use("/api/partner", partnerRoutes);
 app.use("/api/student-requests", studentRequestRoutes);
+app.use("/api/internship", require("./routes/internshipRoutes"));
 
 //send mail with attchement
 app.use("/", sendMailWithAttchement);

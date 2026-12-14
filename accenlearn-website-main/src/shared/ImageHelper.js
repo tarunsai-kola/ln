@@ -92,6 +92,7 @@ import mentorShameer from "../assets/image.png";
 import mentorAkash from "../assets/Mentor/image.png";
 import mentorRavi from "../assets/Mentor/ravi.png";
 import mentorTarun from "../assets/Mentor/tarun.png";
+import mentorAnandha from "../assets/Mentor/anandha-kumar.png";
 
 // Leadership Images for Mentors
 import techCoo from "../assets/LeaderShip/technical-advisor-coo.png";
@@ -154,6 +155,7 @@ export const IMAGE_HELPER = {
      MENTOR_AKASH: mentorAkash,
      MENTOR_RAVI: mentorRavi,
      MENTOR_TARUN: mentorTarun,
+     MENTOR_ANANDHA: mentorAnandha,
      MENTOR_CV_KUMAR: mentorCvKumar,
      MENTOR_CV_RANJITH: mentorCvRanjith,
      MENTOR_CV_MONISHA: mentorCvMonisha,

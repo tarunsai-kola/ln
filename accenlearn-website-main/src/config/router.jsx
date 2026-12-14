@@ -18,6 +18,7 @@ import Contact from "../pages/contact/Contact.jsx";
 import Leadership from "../pages/Leadership/Leadership.jsx";
 import Collaboration from "../pages/Collaboration/Collaboration.jsx";
 import Internship from "../pages/Internship/Internship.jsx";
+import InternshipApply from "../pages/Internship/InternshipApply.jsx";
 import DocumentPreview from "../pages/Home/DocumentPreview.jsx";
 import Blogs from "../pages/Resources/Blogs/Blogs.jsx"
 import BlogDetails from "../pages/Resources/BlogDetails/BlogDetails.jsx";
@@ -167,6 +168,10 @@ export const router = createBrowserRouter([
        {
          path: "/internship",
          element: <Internship />,
+       },
+       {
+         path: "/internship-apply",
+         element: <InternshipApply />,
        },{
         path:"/resources/blogs",
         element:<Blogs />

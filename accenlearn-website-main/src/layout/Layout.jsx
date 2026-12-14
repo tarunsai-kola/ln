@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import Hero from "./Hero";
@@ -109,8 +109,35 @@ const Layout = () => {
     trackOutboundLink("https://wa.me/9344322482");
   };
 
+  const isInternshipPage = location.pathname === "/internship-apply";
+
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-hidden !bg-secondary/10 !text-black">
+    <div
+      className={`relative flex min-h-screen flex-col overflow-x-hidden !text-black ${isInternshipPage ? "" : "!bg-secondary/10"}`}
+      style={isInternshipPage ? { backgroundColor: "#6F4E37" } : undefined}
+    >
+      {/* Fixed Vertical Rectangle Internship Button on all pages */}
+      <Link
+        to="/internship-apply"
+        aria-label="Apply for Internship"
+        className="fixed right-0 top-1/2 z-50 -translate-y-1/2 flex items-center justify-center rounded-l-lg border border-r-0 px-2.5 py-4 sm:px-3 sm:py-5 shadow-2xl transition-all duration-300 hover:pr-4"
+        style={{
+          backgroundColor: "#6F4E37",
+          color: "#E6E0F0",
+          borderColor: "rgba(230, 224, 240, 0.45)",
+        }}
+      >
+        <span
+          className="text-[11px] sm:text-xs font-black uppercase tracking-[0.2em] select-none"
+          style={{
+            writingMode: "vertical-rl",
+            transform: "rotate(180deg)",
+          }}
+        >
+          Internship
+        </span>
+      </Link>
+
       {/* Floating action buttons */}
       <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-4 sm:bottom-10 sm:right-10">
         {/* Brochure button */}
@@ -149,11 +176,10 @@ const Layout = () => {
 
       {/* Navbar */}
       <div
-        className={`fixed left-0 top-0 z-50 w-full transition-all duration-500 ease-in-out ${
-          isNavVisible
-            ? "translate-y-0 opacity-100"
-            : "-translate-y-[200px] pointer-events-none opacity-0"
-        }`}
+        className={`fixed left-0 top-0 z-50 w-full transition-all duration-500 ease-in-out ${isNavVisible
+          ? "translate-y-0 opacity-100"
+          : "-translate-y-[200px] pointer-events-none opacity-0"
+          }`}
       >
         <Navbar />
       </div>
@@ -167,16 +193,15 @@ const Layout = () => {
 
       {/* Page content */}
       <main
-        className={`min-h-inherit mx-auto w-full ${
-          location.pathname === "/" || location.pathname.startsWith("/programs/")
-            ? ""
-            : "max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 pt-[155px] sm:pt-[165px] lg:pt-[175px]"
-        }`}
+        className={`min-h-inherit mx-auto w-full ${location.pathname === "/" || location.pathname.startsWith("/programs/") || isInternshipPage
+          ? ""
+          : "max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 pt-[155px] sm:pt-[165px] lg:pt-[175px]"
+          }`}
       >
         <Outlet />
       </main>
 
-      <Footer />
+      {!isInternshipPage && <Footer />}
 
       {/* Brochure selection modal */}
       {isBrochureModalOpen && (
@@ -273,7 +298,7 @@ const Layout = () => {
 
       {/* Homepage course enquiry popup */}
       {showAdvancedPopup && <AdvancedApplyPopup onClose={() => setShowAdvancedPopup(false)} />}
-      
+
       <Toaster position="top-center" />
     </div>
   );

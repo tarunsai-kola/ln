@@ -27,7 +27,7 @@ const TitleText = ({
         {title}
       </h1>
 
-      {description && ( 
+      {description && (
         <div
           className={`global_text text-sm sm:text-base md:text-lg max-w-full sm:max-w-[90%] md:max-w-[85%] lg:max-w-[80%]
           ${align === "center"

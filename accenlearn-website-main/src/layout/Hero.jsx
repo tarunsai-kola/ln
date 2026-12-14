@@ -39,6 +39,7 @@ const Hero = () => {
                <span className="px-5 py-2 rounded-full bg-[#e8f0fc] text-[#2a5b9b] text-sm font-bold">Tech / IT</span>
                <span className="px-5 py-2 rounded-full bg-[#fce8e8] text-[#9b2a2a] text-sm font-bold">Management</span>
                <span className="px-5 py-2 rounded-full bg-[#e8fce8] text-[#2a9b40] text-sm font-bold">Healthcare</span>
+               <span className="px-5 py-2 rounded-full bg-[#e8fce8] text-[#2a9b40] text-sm font-bold">Internship</span>
             </div>
 
             {/* CTA Button */}

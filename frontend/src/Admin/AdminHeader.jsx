@@ -73,6 +73,7 @@ const AdminHeader = () => {
 
     { category: "Leads & Queries", icon: HelpCircle },
     { to: "/AdvanceQueries", icon: HelpCircle, text: "Course Queries" },
+    { to: "/InternshipQueries", icon: Briefcase, text: "Internship Queries" },
     // { to: "/AdvFormLeads", icon: FileText, text: "Form Leads" },
     { to: "/AdvReferrals", icon: Users, text: "Student Referrals" },
 
