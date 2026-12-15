@@ -5,8 +5,10 @@ import TekzowImg from "../../assets/Collaboration/Tekzow.png";
 import WhiteDartImg from "../../assets/Collaboration/whiteDart.png";
 import NskdImg from "../../assets/Collaboration/NSKD.jpeg";
 import ZeonyImg from "../../assets/Collaboration/zeony_technologies29_cover.jpg";
+import LennozTechImg from "../../assets/Collaboration/lennoz_tech.jpg";
 
 const ACTIVE_HIRING_PARTNERS = [
+  { name: "Lennoz Tech", img: LennozTechImg, category: "Active Hiring Partner" },
   { name: "Tekzow", img: TekzowImg, category: "Collaboration Partner" },
   { name: "WhiteDart", img: WhiteDartImg, category: "Collaboration Partner" },
   { name: "NSKD", img: NskdImg, category: "Collaboration Partner" },
