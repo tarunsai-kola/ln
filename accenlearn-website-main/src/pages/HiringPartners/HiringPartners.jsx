@@ -20,6 +20,8 @@ const ACTIVE_HIRING_PARTNERS = [
   { name: "AIIEV India", category: "EV & Mobility" },
   { name: "Genisys Group", category: "Technology & BPM" },
   { name: "Bharathi Agri", category: "AgriTech" },
+  { name: "GrowMore.net", category: "Active Hiring Partner" },
+  { name: "CashandFlow", category: "Active Hiring Partner" },
 ];
 
 const HiringPartners = () => {
