@@ -1,6 +1,24 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { COMPANY_IMAGES } from "../../shared/ImageHelper";
+import TekzowImg from "../../assets/Collaboration/Tekzow.png";
+import WhiteDartImg from "../../assets/Collaboration/whiteDart.png";
+import NskdImg from "../../assets/Collaboration/NSKD.jpeg";
+import ZeonyImg from "../../assets/Collaboration/zeony_technologies29_cover.jpg";
+
+const ACTIVE_HIRING_PARTNERS = [
+  { name: "Tekzow", img: TekzowImg, category: "Collaboration Partner" },
+  { name: "WhiteDart", img: WhiteDartImg, category: "Collaboration Partner" },
+  { name: "NSKD", img: NskdImg, category: "Collaboration Partner" },
+  { name: "Zeony Technologies", img: ZeonyImg, category: "Collaboration Partner" },
+  { name: "Infosys", category: "Enterprise IT" },
+  { name: "TCS", category: "Enterprise IT" },
+  { name: "Amazon", category: "Global Tech" },
+  { name: "Flipkart", category: "E-Commerce" },
+  { name: "AIIEV India", category: "EV & Mobility" },
+  { name: "Genisys Group", category: "Technology & BPM" },
+  { name: "Bharathi Agri", category: "AgriTech" },
+];
 
 const HiringPartners = () => {
   return (
@@ -39,6 +57,47 @@ const HiringPartners = () => {
               />
             </div>
           ))}
+        </div>
+
+        {/* Active Hiring Partners Section */}
+        <div className="mt-20">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] uppercase text-emerald-700 bg-emerald-100/80 border border-emerald-200 px-4 py-1.5 rounded-full mb-4">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              Actively Recruiting
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-slate-900">
+              Active{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
+                Hiring Partners
+              </span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5 sm:gap-6">
+            {ACTIVE_HIRING_PARTNERS.map((partner) => (
+              <div
+                key={partner.name}
+                className="group bg-white rounded-2xl p-6 flex flex-col items-center justify-center text-center min-h-[140px] shadow-sm hover:shadow-md border border-slate-200/80 hover:border-emerald-400/60 hover:-translate-y-1 transition-all duration-300"
+              >
+                {partner.img ? (
+                  <img
+                    src={partner.img}
+                    alt={partner.name}
+                    loading="lazy"
+                    className="max-h-14 max-w-full object-contain mb-3 group-hover:scale-105 transition-transform duration-300"
+                  />
+                ) : (
+                  <div className="text-lg sm:text-xl font-extrabold text-slate-800 group-hover:text-blue-700 transition-colors mb-2">
+                    {partner.name}
+                  </div>
+                )}
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  {partner.img ? partner.name : partner.category}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Bottom CTA */}
