@@ -89,8 +89,8 @@ const Leadership = () => {
        
         {
             image: RajuImage,
-            name: "RAJU",
-            role: "BDA Manager",
+            name: "Mr.RAJKHANNA",
+            role: "Business Development Manager",
             shortResponsibility: "Leads business development, strategic partnerships, and learner enrollment initiatives to drive growth.",
             responsibility: "Spearheads business development strategies, institutional outreach, and client relationship management across Accenlearn. Guides learners in selecting career-aligned training and internship pathways while building lasting academic and corporate partnerships. Focuses on achieving sustainable growth targets, mentoring BDA associates, and expanding Accenlearn's national footprint."
         },
