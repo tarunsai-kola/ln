@@ -8,7 +8,7 @@ const WhyBetter = () => {
       <TitleText
         title="Why Accenlearn is 10X Better?"
         description="We blend industry-grade curriculum, expert mentorship, and placement support so every learner moves faster from classroom to career."
-        
+
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-7xl mx-auto px-4 mt-8">
@@ -51,22 +51,22 @@ const WhyBetter = () => {
             className="group relative h-[420px] rounded-2xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500"
           >
             {/* Background Image */}
-            <div 
+            <div
               className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
               style={{ backgroundImage: `url(${item.img})` }}
             ></div>
-            
+
             {/* Dark Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#041A4C] via-[#041A4C]/80 to-transparent opacity-90 group-hover:opacity-95 transition-opacity duration-500"></div>
 
             {/* Content Box */}
             <div className="absolute inset-0 flex flex-col justify-end p-8 text-white">
               <div className="w-12 h-1 bg-[#0d6efd] mb-6 transition-all duration-500 group-hover:w-24"></div>
-              
+
               <h3 className="text-2xl font-bold mb-2 tracking-tight leading-tight group-hover:-translate-y-2 transition-transform duration-500">
                 {item.title}
               </h3>
-              
+
               <p className="text-[#84a3eb] text-sm leading-relaxed opacity-0 max-h-0 group-hover:opacity-100 group-hover:max-h-40 group-hover:-translate-y-2 transition-all duration-700 overflow-hidden mt-2">
                 {item.content}
               </p>

@@ -33,6 +33,7 @@ import MedicalPrograms from "../pages/Programs/MedicalPrograms.jsx";
 import Alumni from "../pages/Alumni/Alumni.jsx";
 import IotipPage from "../marketingiotip/IotipPage.jsx";
 import Terms from "../pages/Terms/Terms.jsx";
+import HiringPartners from "../pages/HiringPartners/HiringPartners.jsx";
 
 export const router = createBrowserRouter([
   {
@@ -208,6 +209,14 @@ export const router = createBrowserRouter([
 {
   path: "/terms-and-conditions",
   element: <Terms />,
+},
+{
+  path: "/hiring-partners",
+  element: <HiringPartners />,
+},
+{
+  path: "/hiringpartners",
+  element: <Navigate to="/hiring-partners" replace />,
 }
     ],
   },

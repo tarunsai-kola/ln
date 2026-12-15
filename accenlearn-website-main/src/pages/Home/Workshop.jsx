@@ -125,11 +125,10 @@ const Workshop = () => {
               <button
                 key={category.title}
                 onClick={() => handleCategoryChange(category)}
-                className={`flex-1 py-4 px-2 sm:px-6 flex flex-col items-center justify-center transition-all duration-300 relative ${
-                  activeCategory.title === category.title
-                    ? "bg-white text-black font-semibold shadow-sm border-t-[3px] border-black"
-                    : "text-gray-600 hover:text-gray-900 hover:bg-gray-50 border-t-[3px] border-transparent"
-                }`}
+                className={`flex-1 py-4 px-2 sm:px-6 flex flex-col items-center justify-center transition-all duration-300 relative ${activeCategory.title === category.title
+                  ? "bg-white text-black font-semibold shadow-sm border-t-[3px] border-black"
+                  : "text-gray-600 hover:text-gray-900 hover:bg-gray-50 border-t-[3px] border-transparent"
+                  }`}
               >
                 <span className="text-base font-bold">{category.title}</span>
                 <span className="text-xs font-normal mt-1 text-gray-500">Curated modules · Live practice</span>
@@ -144,11 +143,10 @@ const Workshop = () => {
                 <button
                   key={course}
                   onClick={() => setActiveCourse(course)}
-                  className={`text-left px-6 py-5 text-sm transition-all duration-200 border-b border-gray-100 last:border-b-0 ${
-                    activeCourse === course
-                      ? "bg-gray-50 text-black font-bold border-l-[4px] border-[#041A4C]"
-                      : "text-gray-500 font-medium hover:bg-gray-50 hover:text-gray-800 border-l-[4px] border-transparent"
-                  }`}
+                  className={`text-left px-6 py-5 text-sm transition-all duration-200 border-b border-gray-100 last:border-b-0 ${activeCourse === course
+                    ? "bg-gray-50 text-black font-bold border-l-[4px] border-[#041A4C]"
+                    : "text-gray-500 font-medium hover:bg-gray-50 hover:text-gray-800 border-l-[4px] border-transparent"
+                    }`}
                 >
                   {course}
                 </button>
@@ -158,10 +156,10 @@ const Workshop = () => {
             {/* Right Content Area */}
             <div className="w-full lg:flex-1">
               <div className="bg-[#031540] p-8 sm:p-10 h-full flex flex-col justify-between font-sans">
-                
+
                 <div className="relative z-10">
                   <p className="text-[#84a3eb] font-bold tracking-widest text-[11px] mb-4 uppercase">For Professionals Building Skills</p>
-                  
+
                   <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-6 border-b border-[#1c2e5e] pb-8 mb-8">
                     <div>
                       <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 leading-tight">{activeCourse}</h2>
@@ -189,7 +187,7 @@ const Workshop = () => {
                   </div>
 
                   <h3 className="text-[#84a3eb] font-bold tracking-widest text-[11px] uppercase mb-6">What You'll Build</h3>
-                  
+
                   <ul className="space-y-5">
                     <li className="flex gap-4">
                       <span className="text-[#84a3eb] font-bold text-base mt-0.5">01</span>
@@ -223,13 +221,13 @@ const Workshop = () => {
                   </div>
 
                   <div className="flex flex-col sm:flex-row gap-4">
-                    <button 
+                    <button
                       onClick={() => handleRedirect(activeCategory.slug, activeCourse)}
                       className="flex-1 bg-white text-[#031540] hover:bg-gray-100 py-3 px-6 font-bold text-sm tracking-wider uppercase transition-colors"
                     >
                       Go To Program
                     </button>
-                    <button 
+                    <button
                       onClick={() => setShowBrochurePopup(true)}
                       className="flex-1 bg-[#0d6efd] text-white hover:bg-blue-600 py-3 px-6 font-bold text-sm tracking-wider uppercase flex items-center justify-center gap-2 transition-colors"
                     >
@@ -251,18 +249,18 @@ const Workshop = () => {
         </div>
 
         <div className="">
-            <SwiperComponent
-              navigation={true}
-              count={3}
-              component={FEATURED_WORKSHOPS.map((res) => (
-                <SwiperSlide key={res.title}>
-                  <div data-aos="fade-up">
-                    <TopImageCard res={res} handleGetStartedClick={handleGetStartedClick} />
-                  </div>
-                </SwiperSlide>
-              ))}
-            >
-         </SwiperComponent>
+          <SwiperComponent
+            navigation={true}
+            count={3}
+            component={FEATURED_WORKSHOPS.map((res) => (
+              <SwiperSlide key={res.title}>
+                <div data-aos="fade-up">
+                  <TopImageCard res={res} handleGetStartedClick={handleGetStartedClick} />
+                </div>
+              </SwiperSlide>
+            ))}
+          >
+          </SwiperComponent>
         </div>
       </div>
       {/* certificates */}
@@ -270,7 +268,7 @@ const Workshop = () => {
         <div className="relative z-10 flex flex-col items-center gap-2 mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-slate-800 tracking-tight">Certify your Success</h2>
         </div>
-        
+
         {/* SVG Wave Background */}
         <div className="absolute top-[40%] left-0 w-full h-[60%]">
           <svg viewBox="0 0 1440 320" preserveAspectRatio="none" className="w-full h-full">
@@ -280,22 +278,22 @@ const Workshop = () => {
 
         <div className="relative z-20 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 max-w-5xl mx-auto px-4 sm:px-6">
           <div data-aos="fade-right" className="group cursor-pointer">
-            <img 
-              src={IMAGE_HELPER?.WORKSHOP} 
-              className="rounded-lg w-full h-auto shadow-[0_20px_50px_rgba(0,0,0,0.3)] transition-all duration-500 hover:scale-[1.02] hover:-translate-y-2 border-[6px] border-white" 
+            <img
+              src={IMAGE_HELPER?.WORKSHOP}
+              className="rounded-lg w-full h-auto shadow-[0_20px_50px_rgba(0,0,0,0.3)] transition-all duration-500 hover:scale-[1.02] hover:-translate-y-2 border-[6px] border-white"
             />
           </div>
           <div data-aos="fade-left" className="group cursor-pointer">
-            <img 
-              src={IMAGE_HELPER?.TRAINING} 
-              className="rounded-lg w-full h-auto shadow-[0_20px_50px_rgba(0,0,0,0.3)] transition-all duration-500 hover:scale-[1.02] hover:-translate-y-2 border-[6px] border-white" 
+            <img
+              src={IMAGE_HELPER?.TRAINING}
+              className="rounded-lg w-full h-auto shadow-[0_20px_50px_rgba(0,0,0,0.3)] transition-all duration-500 hover:scale-[1.02] hover:-translate-y-2 border-[6px] border-white"
             />
           </div>
         </div>
       </div>
       {/* IBM Certification Section */}
       <IbmCertificationPath />
-      
+
       {/* 300+ Alumni Placed At Leading Companies */}
       <div className="flex flex-col items-center gap-2">
         <TitleText
@@ -307,7 +305,7 @@ const Workshop = () => {
           {/* Gradient overlays for seamless edges */}
           <div className="absolute left-0 top-0 w-16 md:w-40 h-full bg-gradient-to-r from-white to-transparent z-10 pointer-events-none"></div>
           <div className="absolute right-0 top-0 w-16 md:w-40 h-full bg-gradient-to-l from-white to-transparent z-10 pointer-events-none"></div>
-          
+
           <div className="animate-marquee flex gap-12 md:gap-20 items-center" style={{ animationDuration: '50s' }}>
             {[...COMPANY_IMAGES, ...COMPANY_IMAGES].map((res, index) => (
               <img
@@ -333,14 +331,14 @@ const Workshop = () => {
       </div>
 
       {showBrochurePopup && (
-        <AdvancedApplyPopup 
-          onClose={() => setShowBrochurePopup(false)} 
+        <AdvancedApplyPopup
+          onClose={() => setShowBrochurePopup(false)}
           onSuccess={() => setShowBrochurePopup(false)}
           popupType="brochure"
           initialDomain={activeCourse}
         />
       )}
-      </div>
+    </div>
   );
 };
 
