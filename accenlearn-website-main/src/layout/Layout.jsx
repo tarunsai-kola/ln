@@ -110,36 +110,41 @@ const Layout = () => {
   };
 
   const isInternshipPage = location.pathname === "/internship-apply";
+  const isMasterclassPage =
+    location.pathname.startsWith("/programs/tech/") ||
+    location.pathname.startsWith("/programs/management/") ||
+    location.pathname.startsWith("/programs/medical/");
 
   return (
     <div
-      className={`relative flex min-h-screen flex-col overflow-x-hidden !text-black ${isInternshipPage ? "" : "!bg-secondary/10"}`}
-      style={isInternshipPage ? { backgroundColor: "#6F4E37" } : undefined}
+      className={`relative flex min-h-screen flex-col overflow-x-clip !text-black ${isInternshipPage ? "bg-white" : "!bg-secondary/10"}`}
     >
-      {/* Fixed Vertical Rectangle Internship Button on all pages */}
-      <Link
-        to="/internship-apply"
-        aria-label="Apply for Internship"
-        className="fixed right-0 top-1/2 z-50 -translate-y-1/2 flex items-center justify-center rounded-l-lg border border-r-0 px-2.5 py-4 sm:px-3 sm:py-5 shadow-2xl transition-all duration-300 hover:pr-4"
-        style={{
-          backgroundColor: "#6F4E37",
-          color: "#E6E0F0",
-          borderColor: "rgba(230, 224, 240, 0.45)",
-        }}
-      >
-        <span
-          className="text-[11px] sm:text-xs font-black uppercase tracking-[0.2em] select-none"
+      {/* Fixed Vertical Rectangle Internship Button on other pages */}
+      {!isInternshipPage && (
+        <Link
+          to="/internship-apply"
+          aria-label="Apply for Internship"
+          className="fixed right-0 top-1/2 z-50 -translate-y-1/2 flex items-center justify-center rounded-l-lg border border-r-0 px-2.5 py-4 sm:px-3 sm:py-5 shadow-2xl transition-all duration-300 hover:pr-4"
           style={{
-            writingMode: "vertical-rl",
-            transform: "rotate(180deg)",
+            backgroundColor: "#6F4E37",
+            color: "#E6E0F0",
+            borderColor: "rgba(230, 224, 240, 0.45)",
           }}
         >
-          Internship
-        </span>
-      </Link>
+          <span
+            className="text-[11px] sm:text-xs font-black uppercase tracking-[0.2em] select-none"
+            style={{
+              writingMode: "vertical-rl",
+              transform: "rotate(180deg)",
+            }}
+          >
+            Internship
+          </span>
+        </Link>
+      )}
 
       {/* Floating action buttons */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-4 sm:bottom-10 sm:right-10">
+      <div className={`fixed right-6 z-50 flex flex-col gap-4 sm:bottom-10 sm:right-10 ${isMasterclassPage ? "bottom-24" : "bottom-6"}`}>
         {/* Brochure button */}
         <Tooltip title="Download Pamphlet">
           <button
@@ -186,14 +191,14 @@ const Layout = () => {
 
       {/* Homepage hero */}
       {location.pathname === "/" && (
-        <div className="w-full pt-[90px] md:pt-[100px]">
+        <div className="w-full">
           <Hero />
         </div>
       )}
 
       {/* Page content */}
       <main
-        className={`min-h-inherit mx-auto w-full ${location.pathname === "/" || location.pathname.startsWith("/programs/") || isInternshipPage
+        className={`min-h-inherit mx-auto w-full ${location.pathname === "/" || location.pathname === "/leadership" || location.pathname === "/mentor" || location.pathname === "/collaboration" || location.pathname.startsWith("/programs/") || isInternshipPage
           ? ""
           : "max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 pt-[155px] sm:pt-[165px] lg:pt-[175px]"
           }`}
@@ -201,7 +206,7 @@ const Layout = () => {
         <Outlet />
       </main>
 
-      {!isInternshipPage && <Footer />}
+      <Footer />
 
       {/* Brochure selection modal */}
       {isBrochureModalOpen && (

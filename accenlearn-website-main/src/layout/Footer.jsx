@@ -1,220 +1,238 @@
 import React, { useState } from "react";
-import { CONTACT_INFO, NAV_ITEMS, PROGRAMS_DATA, SOCIAL_ITEMS } from "../shared/data";
 import { Link, useNavigate } from "react-router-dom";
+import { FaArrowRight, FaCheckCircle, FaWhatsapp } from "react-icons/fa";
+import { CONTACT_INFO, NAV_ITEMS, SOCIAL_ITEMS } from "../shared/data";
 import logo from "../assets/logo.png";
+import "../pages/workshop/masterclass/masterclassTheme.css";
+
+const COMPANY_LINKS = [
+  { label: "Home", to: "/" },
+  { label: "About", to: "/about" },
+  { label: "Mentors", to: "/mentor" },
+  { label: "Leadership", to: "/leadership" },
+  { label: "Collaboration", to: "/collaboration" },
+  { label: "Hiring Partners", to: "/hiring-partners" },
+  { label: "Alumni", to: "/alumni" },
+  { label: "Internship", to: "/internship-apply" },
+  { label: "Contact", to: "/contact" },
+  { label: "Blogs", to: "/resources/blogs" },
+  { label: "FAQ", to: "/resources/faq" },
+  { label: "Terms & Conditions", to: "/terms" },
+];
 
 const Footer = () => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
-  const workshopsItem = NAV_ITEMS.find(item => item.name === "Programs");
+  const [subscribed, setSubscribed] = useState(false);
+
+  const programsItem = NAV_ITEMS.find((item) => item.name === "Programs");
+  const techPrograms = programsItem?.children?.[0]?.children || [];
+  const otherCategories = programsItem?.children?.slice(1) || [];
 
   const handleSubscribe = (e) => {
     e.preventDefault();
+    if (!email.trim()) return;
     setEmail("");
+    setSubscribed(true);
+    setTimeout(() => setSubscribed(false), 3500);
   };
 
   return (
-    <footer className="w-full bg-[#020817] text-white relative overflow-hidden font-sans">
-
-      {/* Decorative glows */}
-      <div className="absolute top-0 left-1/4 w-[600px] h-[400px] bg-blue-600/8 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[500px] h-[300px] bg-indigo-600/8 rounded-full blur-[100px] pointer-events-none" />
-
-      {/* Top CTA Banner */}
-      <div className="relative border-b border-white/5">
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-12 py-14 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-          <div>
-            <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-blue-400 bg-blue-400/10 border border-blue-400/20 px-3 py-1 rounded-full mb-4">
-              Start Your Journey
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight text-white mb-4">
-              Take the First Step<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">
-                Towards Mastery!
-              </span>
-            </h2>
-            <p className="text-white/50 text-sm sm:text-base leading-relaxed max-w-md mb-8">
-              Join thousands of learners gaining in-demand skills through expert-led courses.
-              Grow at your own pace, earn certificates, and level up your future.
-            </p>
-            <button
-              onClick={() => navigate("/internship")}
-              className="group inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold px-7 py-3.5 rounded-xl shadow-[0_8px_30px_rgba(79,70,229,0.35)] hover:shadow-[0_12px_35px_rgba(79,70,229,0.5)] hover:-translate-y-0.5 transition-all duration-200 text-sm"
-            >
-              <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
-              Enquire Now
-            </button>
-          </div>
-
-          {/* Contact & Social */}
-          <div className="flex flex-col gap-8 lg:items-end">
-            {/* Contact Info */}
-            <div>
-              <h3 className="text-xs font-bold tracking-[0.15em] uppercase text-white/40 mb-3">Contact Us</h3>
-              <div className="flex flex-col gap-2.5">
-                {CONTACT_INFO.map((res) => (
-                  <div key={res.id} className="flex items-center gap-3 group">
-                    <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-blue-500/20 group-hover:border-blue-500/30 transition-all">
-                      <res.icon size={14} className="text-white/60 group-hover:text-blue-400 transition-colors" />
-                    </div>
-                    <span className="text-sm text-white/70 group-hover:text-white transition-colors">{res.value}</span>
-                  </div>
-                ))}
-              </div>
+    <footer className="mc-root mc-footer mc-grid-dark relative w-full overflow-hidden border-t border-white/10 text-white">
+      <div className="mc-container relative z-10 py-14 sm:py-16 lg:py-20">
+        {/* Top Brand + Quick Action Card */}
+        <div className="grid grid-cols-1 items-center gap-10 border-b border-white/10 pb-12 lg:grid-cols-12 lg:gap-12">
+          {/* Left: Brand, mission, contact & social */}
+          <div className="lg:col-span-6">
+            <div className="inline-flex items-center rounded-2xl bg-white px-4 py-2.5 shadow-lg transition hover:scale-[1.02]">
+              <Link to="/" className="inline-flex items-center">
+                <img src={logo} alt="AccenLearn" className="h-8 w-auto object-contain sm:h-9" />
+              </Link>
             </div>
 
-            {/* Newsletter */}
-            <div className="w-full lg:max-w-xs">
-              <h3 className="text-xs font-bold tracking-[0.15em] uppercase text-white/40 mb-3">Stay Updated</h3>
-              <form onSubmit={handleSubscribe} className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl p-1.5 focus-within:border-blue-500/50 transition-all">
+            <h2 className="mt-6 text-[28px] font-extrabold leading-[1.15] tracking-[-0.025em] text-white sm:text-[36px]">
+              Learn practical skills.{" "}
+              <span className="mc-serif font-semibold text-[#B8CFE7]">
+                Build real careers.
+              </span>
+            </h2>
+
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#D6DCEE]/85">
+              Industry-aligned programs across Tech, Management, and Healthcare — combining live mentorship, hands-on capstones, and dedicated placement support.
+            </p>
+
+            {/* Contact Pills */}
+            <div className="mt-6 flex flex-wrap gap-3">
+              {CONTACT_INFO.map((res) => {
+                const href = res.type === "email" ? `mailto:${res.value}` : `tel:${res.value.replace(/\s+/g, "")}`;
+                return (
+                  <a
+                    key={res.id}
+                    href={href}
+                    className="mc-footer-pill inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-[13px] font-semibold"
+                  >
+                    <res.icon size={13} className="text-[#FF6B6B]" />
+                    <span>{res.value}</span>
+                  </a>
+                );
+              })}
+            </div>
+
+            {/* Social Links */}
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              {SOCIAL_ITEMS.map((social) => (
+                <a
+                  key={social.id}
+                  href={social.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.name}
+                  className="mc-footer-social flex h-10 w-10 items-center justify-center rounded-full"
+                >
+                  <social.icon size={15} />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: Crisp Stay Updated & Actions Card */}
+          <div className="lg:col-span-6 lg:pl-6">
+            <div className="rounded-[26px] border border-white/15 bg-white/[0.05] p-6 backdrop-blur-sm sm:p-8">
+              <span className="inline-block rounded-full bg-[#FF3838]/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#FF8C8C]">
+                Stay Updated
+              </span>
+              <h3 className="mt-3 text-[22px] font-extrabold text-white sm:text-[24px]">
+                Get cohort dates, free workshops &amp; guides
+              </h3>
+              <p className="mt-1.5 text-[14px] text-[#B8CFE7]/85">
+                Zero spam — only practical learning updates and placement alerts.
+              </p>
+
+              <form onSubmit={handleSubscribe} className="mt-5 flex flex-col gap-2.5 sm:flex-row">
                 <input
                   type="email"
+                  required
                   value={email}
-                  onChange={e => setEmail(e.target.value)}
-                  placeholder="Enter your email"
-                  className="flex-1 bg-transparent text-sm text-white placeholder:text-white/30 outline-none px-3 py-1.5"
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email address"
+                  className="flex-1 rounded-full border border-white/15 bg-[#000F1B]/80 px-5 py-3.5 text-[14px] text-white placeholder:text-white/40 outline-none transition focus:border-[#FF3838]"
                 />
-                <button type="submit" className="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors shrink-0">
-                  Subscribe
+                <button
+                  type="submit"
+                  className="mc-btn-primary inline-flex cursor-pointer items-center justify-center gap-2 px-7 py-3.5 text-[14px]"
+                >
+                  {subscribed ? (
+                    <>
+                      <FaCheckCircle className="h-3.5 w-3.5" />
+                      Subscribed
+                    </>
+                  ) : (
+                    "Subscribe"
+                  )}
                 </button>
               </form>
 
-              {/* Social Links */}
-              <div className="flex items-center gap-2 mt-4">
-                {SOCIAL_ITEMS.map((social) => (
-                  <a
-                    key={social.id}
-                    href={social.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 hover:border-white/20 hover:scale-110 transition-all duration-200"
-                    aria-label={social.name}
-                  >
-                    <social.icon size={16} />
-                  </a>
-                ))}
+              <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={() => navigate("/internship-apply")}
+                  className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-[14px] font-bold text-[#000F1B] transition hover:bg-[#EEF5FF]"
+                >
+                  Apply for Internship
+                  <FaArrowRight className="h-3 w-3" />
+                </button>
+                <a
+                  href="https://wa.me/9344322482"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mc-btn-ghost-dark inline-flex flex-1 items-center justify-center gap-2 px-6 py-3 text-[14px]"
+                >
+                  <FaWhatsapp className="h-4 w-4 text-[#4ADE80]" />
+                  Chat on WhatsApp
+                </a>
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Links Grid */}
-      <div className="max-w-[1280px] mx-auto px-6 lg:px-12 py-12">
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-
-          {/* Programs */}
-          <div>
-            <h3 className="text-[11px] font-bold tracking-[0.15em] uppercase text-white/40 mb-4">Programs</h3>
-            <div className="flex flex-col gap-2">
-              {PROGRAMS_DATA.map((item) => (
+        {/* Clean 4-Column Directory (zero duplicate link clutter) */}
+        <div className="grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          {/* Tech/IT Programs split across 2 neat columns */}
+          <div className="sm:col-span-2 lg:col-span-6">
+            <h4 className="mb-4 text-[12px] font-bold uppercase tracking-[0.16em] text-[#B8CFE7]">
+              Tech / IT Programs ({techPrograms.length})
+            </h4>
+            <div className="grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
+              {techPrograms.map((subItem) => (
                 <Link
-                  key={item.id}
-                  to={item.link}
-                  className="text-sm text-white/60 hover:text-white hover:translate-x-1 transition-all duration-200 flex items-center gap-1.5 group"
+                  key={subItem.id}
+                  to={subItem.link}
+                  className="mc-footer-link group inline-flex items-center gap-2 text-[14px] font-medium"
                 >
-                  <span className="w-1 h-1 rounded-full bg-blue-500/0 group-hover:bg-blue-500 transition-all shrink-0" />
-                  {item.text}
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white/20 transition group-hover:bg-[#FF3838]" />
+                  <span>{subItem.name}</span>
                 </Link>
               ))}
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-[11px] font-bold tracking-[0.15em] uppercase text-white/40 mb-4">Quick Links</h3>
-            <div className="flex flex-col gap-2">
-              {NAV_ITEMS.filter(item => !item.children).map((item) => (
-                <Link
-                  key={item.id}
-                  to={item.link}
-                  className="text-sm text-white/60 hover:text-white hover:translate-x-1 transition-all duration-200 flex items-center gap-1.5 group"
-                >
-                  <span className="w-1 h-1 rounded-full bg-blue-500/0 group-hover:bg-blue-500 transition-all shrink-0" />
-                  {item.name}
-                </Link>
-              ))}
-              <Link
-                to="/hiring-partners"
-                className="text-sm text-white/60 hover:text-white hover:translate-x-1 transition-all duration-200 flex items-center gap-1.5 group"
-              >
-                <span className="w-1 h-1 rounded-full bg-blue-500/0 group-hover:bg-blue-500 transition-all shrink-0" />
-                Hiring Partners
-              </Link>
-              <Link
-                to="/terms"
-                className="text-sm text-white/60 hover:text-white hover:translate-x-1 transition-all duration-200 flex items-center gap-1.5 group"
-              >
-                <span className="w-1 h-1 rounded-full bg-blue-500/0 group-hover:bg-blue-500 transition-all shrink-0" />
-                Terms &amp; Conditions
-              </Link>
-            </div>
-          </div>
-
-          {/* Tech/IT Programs */}
-          {workshopsItem?.children && (
-            <div>
-              <h3 className="text-[11px] font-bold tracking-[0.15em] uppercase text-white/40 mb-4">Tech/IT Programs</h3>
-              <div className="flex flex-col gap-2">
-                {workshopsItem.children[0]?.children?.map((subItem) => (
-                  <Link
-                    key={subItem.id}
-                    to={subItem.link}
-                    className="text-sm text-white/60 hover:text-white hover:translate-x-1 transition-all duration-200 flex items-center gap-1.5 group"
-                  >
-                    <span className="w-1 h-1 rounded-full bg-blue-500/0 group-hover:bg-blue-500 transition-all shrink-0" />
-                    {subItem.name}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Other Programs */}
-          {workshopsItem?.children && (
-            <div>
-              <h3 className="text-[11px] font-bold tracking-[0.15em] uppercase text-white/40 mb-4">Other Programs</h3>
-              <div className="flex flex-col gap-4">
-                {workshopsItem.children.slice(1).map((category) => (
-                  <div key={category.id}>
-                    <p className="text-xs font-bold text-white/80 mb-1.5">{category.name}</p>
-                    <div className="flex flex-col gap-1.5 pl-2">
-                      {category.children?.map((subItem) => (
-                        <Link
-                          key={subItem.id}
-                          to={subItem.link}
-                          className="text-xs text-white/50 hover:text-white hover:translate-x-1 transition-all duration-200 flex items-center gap-1.5 group"
-                        >
-                          <span className="w-1 h-1 rounded-full bg-indigo-500/0 group-hover:bg-indigo-400 transition-all shrink-0" />
-                          {subItem.name}
-                        </Link>
-                      ))}
-                    </div>
+          {/* Management & Healthcare */}
+          <div className="lg:col-span-3">
+            <h4 className="mb-4 text-[12px] font-bold uppercase tracking-[0.16em] text-[#B8CFE7]">
+              Management &amp; Healthcare
+            </h4>
+            <div className="space-y-5">
+              {otherCategories.map((cat) => (
+                <div key={cat.id}>
+                  <p className="mb-2 text-[12px] font-bold text-white/90">{cat.name}</p>
+                  <div className="flex flex-col gap-2">
+                    {cat.children?.map((subItem) => (
+                      <Link
+                        key={subItem.id}
+                        to={subItem.link}
+                        className="mc-footer-link group inline-flex items-center gap-2 text-[14px] font-medium"
+                      >
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white/20 transition group-hover:bg-[#FF3838]" />
+                        <span>{subItem.name}</span>
+                      </Link>
+                    ))}
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
-          )}
-        </div>
-      </div>
-
-      {/* Bottom Bar */}
-      <div className="border-t border-white/5">
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <img src={logo} alt="Accenlearn" className="h-7 object-contain opacity-70" />
-            <span className="text-white/20 text-lg">|</span>
-            <p className="text-white/30 text-xs">© {new Date().getFullYear()} Accenlearn. All rights reserved.</p>
           </div>
-          <div className="flex items-center gap-4 sm:gap-6">
-            <Link
-              to="/terms"
-              className="text-xs text-white/40 hover:text-white transition-colors underline-offset-4 hover:underline"
-            >
+
+          {/* Company & Quick Links */}
+          <div className="lg:col-span-3">
+            <h4 className="mb-4 text-[12px] font-bold uppercase tracking-[0.16em] text-[#B8CFE7]">
+              Company &amp; Resources
+            </h4>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-1">
+              {COMPANY_LINKS.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className="mc-footer-link group inline-flex items-center gap-2 text-[14px] font-medium"
+                >
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white/20 transition group-hover:bg-[#FF3838]" />
+                  <span>{item.label}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Legal Bar */}
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-center sm:flex-row sm:text-left">
+          <p className="text-[13px] font-medium text-white/55">
+            © {new Date().getFullYear()} AccenLearn Solutions. All rights reserved.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-4 text-[13px] text-white/55">
+            <Link to="/terms" className="mc-footer-link hover:underline underline-offset-4">
               Terms &amp; Conditions
             </Link>
-            <span className="hidden sm:inline text-white/20">•</span>
-            <p className="text-white/20 text-xs">Empowering Learning Worldwide.</p>
+            <span className="hidden text-white/20 sm:inline">•</span>
+            <span>Empowering Learning Worldwide</span>
           </div>
         </div>
       </div>

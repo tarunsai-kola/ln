@@ -1,0 +1,463 @@
+/* Think School–inspired Masterclass Theme (scoped to .mc-root)
+   Palette extracted directly from the live reference page:
+   - Pure White Canvas: #FFFFFF
+   - Ice Blue Wash: #EEF5FF -> #FFFFFF
+   - Midnight Contrast: #000F1B -> #000000
+   - Primary Heading Navy: #11395B
+   - Crimson Coral Action: #FF3838 (glow #FE2F2F)
+   - Pastel Module Deck: #ECF3F7, #F7F4EC, #ECF7F5, #F7ECF4, #F2F7EC, #FFEADB
+   - Warm Peach Bonus Band: #FFF7F0 / #FFEFE3
+   - Periwinkle Mentor Wash: #EAEDFF -> #F1F4FF
+   - Neutral FAQ Accordion: #F5F5F5
+*/
+
+/* Base defaults wrapped in @layer base so Tailwind v4 utilities always win cleanly */
+@layer base {
+  .mc-root {
+    background-color: var(--mc-white);
+    color: var(--mc-ink);
+    font-family: "Satoshi", "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  }
+}
+
+.mc-root {
+  --mc-white: #ffffff;
+  --mc-midnight: #000f1b;
+  --mc-ink: #070808;
+  --mc-navy: #11395b;
+  --mc-charcoal: #23201b;
+  --mc-muted: #535353;
+  --mc-muted-soft: #707070;
+  --mc-muted-warm: #797773;
+  --mc-coral: #ff3838;
+  --mc-coral-dark: #e12626;
+  --mc-coral-glow: #fe2f2f;
+  --mc-amber: #ff7700;
+  --mc-ice: #eef5ff;
+  --mc-ice-card: #f4f7ff;
+  --mc-ice-border: #d6dcee;
+  --mc-pill-blue: #b8cfe7;
+  --mc-pill-blue-text: #325e75;
+  --mc-blush-pill: #fff3f0;
+  --mc-peach-bg: #fff7f0;
+  --mc-peach-card: #ffefe3;
+  --mc-mentor-a: #eaedff;
+  --mc-mentor-b: #f1f4ff;
+  --mc-faq-bg: #f5f5f5;
+  --mc-teal: #0b4045;
+  --mc-teal-mid: #34727d;
+}
+
+/* Full-bleed responsive containers so the page feels commanding at 100% zoom on laptops & wide displays */
+.mc-container {
+  width: 100%;
+  max-width: min(96vw, 1640px);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .mc-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mc-container {
+    padding-left: 2.5rem;
+    padding-right: 2.75rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .mc-container {
+    padding-left: 3rem;
+    padding-right: 3.5rem;
+  }
+}
+
+.mc-container-wide {
+  width: 100%;
+  max-width: min(94vw, 1480px);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .mc-container-wide {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mc-container-wide {
+    padding-left: 2.5rem;
+    padding-right: 2.75rem;
+  }
+}
+
+.mc-container-faq {
+  width: 100%;
+  max-width: min(94vw, 1140px);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .mc-container-faq {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+/* Override the global `* { font-family: 'Inter', sans-serif !important; }` rule in index.css
+   safely within the masterclass landing page only. */
+.mc-root,
+.mc-root * {
+  font-family: "Satoshi", "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif !important;
+}
+
+.mc-root .mc-serif,
+.mc-root .mc-serif * {
+  font-family: "Roboto Slab", Georgia, serif !important;
+}
+
+.mc-root .mc-mono,
+.mc-root .mc-mono * {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace !important;
+}
+
+/* 62x62px architectural graph-paper grid inspired by Think School's bg-lines.svg */
+.mc-grid-light {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to bottom, rgba(238, 245, 255, 0.72) 0%, rgba(255, 255, 255, 0.25) 55%, #ffffff 100%),
+    linear-gradient(to right, rgba(214, 220, 238, 0.42) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(214, 220, 238, 0.42) 1px, transparent 1px);
+  background-size: 100% 100%, 62px 62px, 62px 62px;
+  background-position: 0 0, center top, center top;
+}
+
+/* Dark midnight architectural grid for contrast bridge & final quote CTA */
+.mc-grid-dark {
+  background-color: #000f1b;
+  background-image:
+    radial-gradient(60% 70% at 50% 0%, rgba(52, 114, 125, 0.26) 0%, rgba(0, 15, 27, 0) 70%),
+    radial-gradient(45% 55% at 88% 18%, rgba(255, 56, 56, 0.14) 0%, rgba(0, 15, 27, 0) 65%),
+    linear-gradient(to right, rgba(184, 207, 231, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(184, 207, 231, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 62px 62px, 62px 62px;
+  background-position: center top, center top, center top, center top;
+}
+
+/* Whisper-soft tactile paper grain (self-contained inline SVG, zero external request) */
+.mc-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Think School soft ice halo shadow */
+.mc-halo-card {
+  border: 2px solid #f4f7ff;
+  box-shadow: 0 0 47px 0 rgba(118, 146, 255, 0.15), 0 10px 30px -12px rgba(17, 57, 91, 0.08);
+}
+
+.mc-soft-card {
+  border: 2px solid rgba(213, 222, 234, 0.62);
+  box-shadow: 0 0 14px 0 rgba(213, 230, 255, 0.42);
+}
+
+/* Signature crimson coral pill button */
+.mc-btn-primary {
+  background-color: #ff3838;
+  color: #ffffff;
+  border-radius: 9999px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 26px -6px rgba(255, 56, 56, 0.36);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, box-shadow 220ms ease;
+}
+
+.mc-btn-primary:hover {
+  background-color: #e62c2c;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -6px rgba(255, 56, 56, 0.48);
+}
+
+.mc-btn-primary:active {
+  transform: translateY(0px);
+}
+
+/* Secondary crisp ghost pill */
+.mc-btn-secondary {
+  background-color: #ffffff;
+  color: #070808;
+  border: 1.5px solid #d6dcee;
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: transform 220ms ease, border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.mc-btn-secondary:hover {
+  background-color: #f4f7ff;
+  border-color: #b8cfe7;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -10px rgba(17, 57, 91, 0.16);
+}
+
+/* Hand-drawn marker stroke draw animation */
+@keyframes mcStrokeDraw {
+  from {
+    stroke-dashoffset: 380;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.mc-marker-path {
+  stroke-dasharray: 380;
+  stroke-dashoffset: 0;
+  animation: mcStrokeDraw 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+/* Smooth infinite hiring-partner logo marquee */
+@keyframes mcLogoMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.mc-logo-track {
+  display: flex;
+  width: max-content;
+  animation: mcLogoMarquee 32s linear infinite;
+}
+
+.mc-logo-track:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle blinking terminal cursor for tech preview card */
+@keyframes mcCursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.mc-cursor {
+  animation: mcCursorBlink 1.1s steps(1) infinite;
+}
+
+/* Gentle pulse dot for live cohort status */
+@keyframes mcLivePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 56, 56, 0.48);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(255, 56, 56, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 56, 56, 0);
+  }
+}
+
+.mc-live-dot {
+  animation: mcLivePulse 2s ease-out infinite;
+}
+
+/* Subtle stacking module card */
+.mc-module-card {
+  border: 2px solid #ffffff;
+  border-radius: 32px;
+  box-shadow:
+    0 18px 45px -24px rgba(17, 57, 91, 0.22),
+    0 4px 14px -4px rgba(17, 57, 91, 0.06);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease;
+}
+
+@media (max-width: 640px) {
+  .mc-module-card {
+    border-radius: 24px;
+  }
+}
+
+/* Sticky curriculum deck offsets (desktop) */
+@media (min-width: 1024px) {
+  .mc-sticky-stack {
+    position: sticky;
+  }
+}
+
+/* Clean mask fade for horizontal marquee edges */
+.mc-fade-edges {
+  mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+/* Midnight floating bottom dock */
+.mc-floating-dock {
+  background: linear-gradient(180deg, #000f1b 0%, #000000 100%);
+  border: 1px solid rgba(184, 207, 231, 0.16);
+  box-shadow: 0 18px 48px -12px rgba(0, 15, 27, 0.55);
+}
+
+/* Dark-surface CTA and Footer anchor helpers (higher specificity than Ant Design's unlayered `a` reset) */
+.mc-root a.mc-btn-primary,
+.mc-root button.mc-btn-primary {
+  background-color: #ff3838;
+  color: #ffffff;
+}
+
+.mc-root a.mc-btn-primary:hover,
+.mc-root button.mc-btn-primary:hover {
+  background-color: #e62c2c;
+  color: #ffffff;
+}
+
+.mc-root a.mc-btn-dark {
+  background-color: #000f1b;
+  color: #ffffff;
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.mc-root a.mc-btn-dark:hover {
+  background-color: #11395b;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.mc-root a.mc-btn-ghost-dark {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.mc-root a.mc-btn-ghost-dark:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.38);
+  color: #ffffff;
+}
+
+footer.mc-footer a.mc-footer-pill {
+  color: #eef5ff;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+footer.mc-footer a.mc-footer-pill:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+footer.mc-footer a.mc-footer-social {
+  color: rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: transform 200ms ease, color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+footer.mc-footer a.mc-footer-social:hover {
+  color: #ffffff;
+  background-color: #ff3838;
+  border-color: #ff3838;
+  transform: translateY(-2px);
+}
+
+footer.mc-footer a.mc-footer-link {
+  color: rgba(238, 245, 255, 0.78);
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+footer.mc-footer a.mc-footer-link:hover {
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+/* Navbar anchor helpers (outrank Ant Design's unlayered `a` reset) */
+.mc-nav-shell a.mc-nav-link,
+.mc-nav-shell button.mc-nav-link {
+  color: #11395b;
+  background-color: transparent;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.mc-nav-shell a.mc-nav-link:hover,
+.mc-nav-shell button.mc-nav-link:hover {
+  color: #ff3838;
+  background-color: #fff3f0;
+}
+
+.mc-nav-shell a.mc-nav-link-active,
+.mc-nav-shell button.mc-nav-link-active {
+  color: #c92121;
+  background-color: #fff3f0;
+}
+
+.mc-nav-shell a.mc-nav-sublink,
+.mc-drawer a.mc-nav-sublink {
+  color: #23201b;
+  background-color: transparent;
+  transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.mc-nav-shell a.mc-nav-sublink:hover,
+.mc-drawer a.mc-nav-sublink:hover {
+  color: #c92121;
+  background-color: #fff3f0;
+  transform: translateX(2px);
+}
+
+.mc-nav-shell a.mc-nav-sublink-active,
+.mc-drawer a.mc-nav-sublink-active {
+  color: #c92121;
+  background-color: #fff3f0;
+}
+
+.mc-nav-shell a.mc-btn-secondary,
+.mc-drawer a.mc-btn-secondary {
+  background-color: #ffffff;
+  color: #070808;
+}
+
+.mc-nav-shell a.mc-btn-secondary:hover,
+.mc-drawer a.mc-btn-secondary:hover {
+  background-color: #f4f7ff;
+  color: #11395b;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .mc-logo-track,
+  .mc-marker-path,
+  .mc-cursor,
+  .mc-live-dot {
+    animation: none !important;
+  }
+}

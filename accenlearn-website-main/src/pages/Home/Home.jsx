@@ -1,26 +1,17 @@
 import React from "react";
-import Programs from "./Programs";
-import About from "./About";
-import Hiring from "./Hiring";
-import Sponsers from "./Sponsers";
-import Workshop from "./Workshop";
-import WhyBetter from "./WhyBetter";
-import FAQ from "./FAQ";
-import Enrole from "./Enrole";
-import Feedback from "./Feedback";
-import { Divider } from "antd";
+import "../workshop/masterclass/masterclassTheme.css";
+import HomeAboutSection from "./redesign/HomeAboutSection";
+import HomeProgramsSection from "./redesign/HomeProgramsSection";
+import HomeWhyEnrollSection from "./redesign/HomeWhyEnrollSection";
+import HomeProofSection from "./redesign/HomeProofSection";
 
 const Home = () => {
   return (
-    <div className="bg-cover bg-center bg-no-repeat bg-fixed relative flex flex-col items-center justify-center w-full overflow-x-hidden">
-      <About />
-      <Sponsers provides={false} />
-      <Programs />
-      <Workshop />
-      <WhyBetter />
-      <FAQ />
-      <Enrole />
-      <Feedback />
+    <div className="mc-root w-full antialiased selection:bg-[#FF3838]/15 selection:text-[#000F1B]">
+      <HomeAboutSection />
+      <HomeProgramsSection />
+      <HomeWhyEnrollSection />
+      <HomeProofSection />
     </div>
   );
 };

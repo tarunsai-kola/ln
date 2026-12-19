@@ -14,7 +14,7 @@ const programImages = [
 
 const Programs = () => {
   return (
-    <div className="w-full min-h-[50vh] py-16">
+    <div id="programs" className="w-full min-h-[50vh] py-16">
       {/* Programs */}
       <TitleText title="ABOUT OUR PROGRAMS" />
       <div className="mt-12 px-4">

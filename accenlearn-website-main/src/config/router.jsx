@@ -14,6 +14,7 @@ import MentorDashboardAccessForm from "../pages/Mentor/mentoronboading.jsx";
 import MentorLogin from "../pages/Mentor/MentorLogin.jsx";
 import Workshopindex from "../pages/workshop/Workshop.jsx";
 import Workshop2 from "../pages/workshop/Workshop2.jsx";
+import MasterclassCoursePage from "../pages/workshop/MasterclassCoursePage.jsx";
 import Contact from "../pages/contact/Contact.jsx";
 import Leadership from "../pages/Leadership/Leadership.jsx";
 import Collaboration from "../pages/Collaboration/Collaboration.jsx";
@@ -27,9 +28,6 @@ import ResumeTemplates from "../pages/Resources/ResumeTemplates/ResumeTemplates.
 import ServicesPage from "../pages/Services/ServicesPage";
 import CoursesPage from "../pages/Courses/CoursesPage.jsx";
 import CourseDetailsPage from "../pages/Courses/CourseDetailsPage.jsx";
-import TechPrograms from "../pages/Programs/TechPrograms.jsx";
-import ManagementPrograms from "../pages/Programs/ManagementPrograms.jsx";
-import MedicalPrograms from "../pages/Programs/MedicalPrograms.jsx";
 import Alumni from "../pages/Alumni/Alumni.jsx";
 import IotipPage from "../marketingiotip/IotipPage.jsx";
 import Terms from "../pages/Terms/Terms.jsx";
@@ -69,90 +67,78 @@ export const router = createBrowserRouter([
         element: <Navigate to="/programs" replace />,
       },
       {
-        path: "/programs/tech-it",
-        element: <TechPrograms />
-      },
-      {
-        path: "/programs/management",
-        element: <ManagementPrograms />
-      },
-      {
-        path: "/programs/medical",
-        element: <MedicalPrograms />
-      },
-      {
         path: "/programs/tech/artificial-intelligence",
-        element: <Workshop2 title="Artificial Intelligence" />
+        element: <MasterclassCoursePage title="Artificial Intelligence" />
       },
       {
         path: "/programs/tech/data-structures-and-algorithms",
-        element: <Workshop2 title="Data Structures and Algorithms" />
+        element: <MasterclassCoursePage title="Data Structures and Algorithms" />
       }, {
         path: "/programs/tech/full-stack-software-development",
-        element: <Workshop2 title="Full Stack Software Development" />
+        element: <MasterclassCoursePage title="Full Stack Software Development" />
       }, {
         path: "/programs/tech/machine-learning",
-        element: <Workshop2 title="Machine Learning" />
+        element: <MasterclassCoursePage title="Machine Learning" />
       }, {
         path: "/programs/tech/data-science",
-        element: <Workshop2 title="Data Science" />
+        element: <MasterclassCoursePage title="Data Science" />
       }, {
         path: "/programs/tech/cloud-computing",
-        element: <Workshop2 title="Cloud Computing" />
+        element: <MasterclassCoursePage title="Cloud Computing" />
       }, {
         path: "/programs/tech/cyber-security",
-        element: <Workshop2 title="Cyber Security" />
+        element: <MasterclassCoursePage title="Cyber Security" />
       }, {
         path: "/programs/tech/data-analytics",
-        element: <Workshop2 title="Data Analytics" />
+        element: <MasterclassCoursePage title="Data Analytics" />
       }, {
         path: "/programs/tech/devops",
-        element: <Workshop2 title="DevOps" />
+        element: <MasterclassCoursePage title="DevOps" />
       }, {
         path: "/programs/tech/sql",
-        element: <Workshop2 title="SQL" />
+        element: <MasterclassCoursePage title="SQL" />
       }, {
         path: "/programs/tech/ui-ux-design",
-        element: <Workshop2 title="UI/UX Design" />
+        element: <MasterclassCoursePage title="UI/UX Design" />
       }, {
         path: "/programs/tech/embedded-systems",
-        element: <Workshop2 title="Embedded Systems" />
+        element: <MasterclassCoursePage title="Embedded Systems" />
       }, {
         path: "/programs/tech/vlsi-design",
-        element: <Workshop2 title="VLSI Design" />
+        element: <MasterclassCoursePage title="VLSI Design" />
       }, {
         path: "/programs/tech/android-app-development",
-        element: <Workshop2 title="Android App Development" />
+        element: <MasterclassCoursePage title="Android App Development" />
       }, {
         path: "/programs/tech/iot-robotics",
-        element: <Workshop2 title="IoT & Robotics" />
+        element: <MasterclassCoursePage title="IoT & Robotics" />
       }, {
         path: "/programs/tech/autocad",
-        element: <Workshop2 title="AutoCAD" />
+        element: <MasterclassCoursePage title="AutoCAD" />
       }, {
         path: "/programs/management/digital-marketing",
-        element: <Workshop2 title="Digital Marketing" />
+        element: <MasterclassCoursePage title="Digital Marketing" />
       }, {
         path: "/programs/management/human-resource",
-        element: <Workshop2 title="Human Resource" />
+        element: <MasterclassCoursePage title="Human Resource" />
       }, {
         path: "/programs/management/finance",
-        element: <Workshop2 title="Finance" />
+        element: <MasterclassCoursePage title="Finance" />
       }, {
         path: "/programs/management/business-analytics",
-        element: <Workshop2 title="Business Analytics" />
+        element: <MasterclassCoursePage title="Business Analytics" />
       }, {
         path: "/programs/management/stock-market",
-        element: <Workshop2 title="Stock Market" />
+        element: <MasterclassCoursePage title="Stock Market" />
       }, {
         path: "/programs/management/graphics-designing",
-        element: <Workshop2 title="Graphics Designing" />
+        element: <MasterclassCoursePage title="Graphics Designing" />
       }, {
         path: "/programs/medical/psychology",
-        element: <Workshop2 title="Psychology" />
+        element: <MasterclassCoursePage title="Psychology" />
       }, {
         path: "/programs/medical/medical-coding",
-        element: <Workshop2 title="Medical Coding" />
+        element: <MasterclassCoursePage title="Medical Coding" />
       },
       {
         path: "/contact",

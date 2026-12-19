@@ -1,186 +1,209 @@
-import React from "react";
-import { FaPlay, FaRegClock, FaRegCalendarAlt, FaMapMarkerAlt, FaArrowRight } from "react-icons/fa";
-import { FiBriefcase } from "react-icons/fi";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { FaArrowRight, FaCheck, FaStar } from "react-icons/fa";
+import { HiShieldCheck } from "react-icons/hi2";
 import studentImg from "../assets/classic_student.png";
+import AdvancedApplyPopup from "../components/AdvancedApplyPopup";
+import "../pages/workshop/masterclass/masterclassTheme.css";
+import { MarkerText } from "../pages/workshop/masterclass/MarkerText";
+
+const HERO_METRICS = [
+  { value: "8k+", label: "Active Learners", bg: "#ECF3F7", text: "#11395B" },
+  { value: "3", label: "Career Tracks", bg: "#F7F4EC", text: "#4A3F25" },
+  { value: "24", label: "Live Programs", bg: "#ECF7F5", text: "#0B4045" },
+  { value: "170+", label: "Global Mentors", bg: "#F7ECF4", text: "#5B274F" },
+  { value: "300+", label: "Alumni Placed", bg: "#FFEADB", text: "#6E3514" },
+];
 
 const Hero = () => {
   const navigate = useNavigate();
+  const [showApply, setShowApply] = useState(false);
+
+  const scrollToPrograms = () => {
+    const el = document.getElementById("programs");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    } else {
+      navigate("/courses");
+    }
+  };
 
   return (
-    <section className="bg-white pt-28 lg:pt-36 pb-12 lg:pb-20 text-slate-900 w-full relative">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Top Section: 2 Columns */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center mb-16">
-          
-          {/* Left Column (Content) */}
-          <div className="flex flex-col space-y-8 pr-0 lg:pr-10">
-            <h1 className="text-4xl md:text-5xl lg:text-[52px] leading-[1.1] font-medium text-slate-900 tracking-tight">
-              Join the <span className="font-bold text-blue-600">Top 1%</span> of Tech Talent <br className="hidden md:block" />
-              with Industry Experts
-            </h1>
-            
-            {/* Detail Row (Icons + Text) */}
-            <div className="flex flex-wrap items-center gap-6 text-[15px] font-medium text-slate-600">
-              <div className="flex items-center gap-2">
-                 <FaRegCalendarAlt className="text-lg" /> Live + Recorded
+    <div className="mc-root">
+      <section className="mc-grid-light mc-grain relative overflow-hidden pt-[108px] pb-12 md:pt-[126px] md:pb-16">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white" />
+
+        <div className="mc-container relative z-10">
+          {/* Signature Think School soft-halo framed hero card */}
+          <div className="mc-halo-card rounded-[28px] bg-white/95 p-6 backdrop-blur-sm sm:p-10 lg:rounded-[36px] lg:p-12 xl:p-14">
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+              {/* Left Copy */}
+              <div className="lg:col-span-7">
+                <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#D6DCEE] bg-[#EEF5FF] px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#11395B] xl:text-[13px]">
+                  <span className="mc-live-dot h-2 w-2 rounded-full bg-[#FF3838]" />
+                  Tech · Management · Healthcare · 2026
+                </div>
+
+                <h1 className="text-[36px] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#000000] sm:text-[48px] lg:text-[56px] xl:text-[64px]">
+                  Join the Top 1% of{" "}
+                  <MarkerText variant="underline" color="#FF3838">
+                    Career-Ready
+                  </MarkerText>{" "}
+                  Talent with Industry Experts
+                </h1>
+
+                {/* Track filter jump pills */}
+                <div className="mt-6 flex flex-wrap gap-2.5">
+                  <button
+                    type="button"
+                    onClick={scrollToPrograms}
+                    className="cursor-pointer rounded-full bg-[#ECF3F7] px-4 py-1.5 text-[13px] font-bold text-[#11395B] transition hover:bg-[#DCE8F3]"
+                  >
+                    Tech / IT · 16
+                  </button>
+                  <button
+                    type="button"
+                    onClick={scrollToPrograms}
+                    className="cursor-pointer rounded-full bg-[#FFF3F0] px-4 py-1.5 text-[13px] font-bold text-[#9E2A2A] transition hover:bg-[#FFE3DC]"
+                  >
+                    Management · 6
+                  </button>
+                  <button
+                    type="button"
+                    onClick={scrollToPrograms}
+                    className="cursor-pointer rounded-full bg-[#ECF7F5] px-4 py-1.5 text-[13px] font-bold text-[#0B4045] transition hover:bg-[#D4EAE6]"
+                  >
+                    Healthcare · 2
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate("/internship-apply")}
+                    className="cursor-pointer rounded-full bg-[#F7F4EC] px-4 py-1.5 text-[13px] font-bold text-[#4A3F25] transition hover:bg-[#EAE4D3]"
+                  >
+                    Internships
+                  </button>
+                </div>
+
+                {/* 3 crisp clarity bullets */}
+                <ul className="mt-7 space-y-3.5">
+                  {[
+                    "Live + Recorded Cohort Sessions with Lifetime Access",
+                    "Hands-on Production Capstones & Weekly Mentor Reviews",
+                    "AccenLearn, ISO & IBM Workshop Pathway + Placement Support",
+                  ].map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 text-[15px] font-medium leading-snug text-[#23201B] sm:text-[17px]"
+                    >
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#EEF5FF] text-[#11395B] ring-1 ring-[#D6DCEE]">
+                        <FaCheck className="h-2.5 w-2.5" />
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* CTAs */}
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+                  <button
+                    type="button"
+                    onClick={scrollToPrograms}
+                    className="mc-btn-primary inline-flex cursor-pointer items-center justify-center gap-2.5 px-9 py-4 text-[16px]"
+                  >
+                    Explore Programs
+                    <FaArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowApply(true)}
+                    className="mc-btn-secondary inline-flex cursor-pointer items-center justify-center gap-2 px-7 py-4 text-[15px]"
+                  >
+                    Book Free Counseling
+                  </button>
+                </div>
+
+                {/* Social Proof Strip */}
+                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-semibold text-[#242424]">
+                  <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-0.5 text-[#FF9F1C]">
+                      {[...Array(5)].map((_, idx) => (
+                        <FaStar key={idx} className="h-3.5 w-3.5" />
+                      ))}
+                    </div>
+                    <span className="font-bold text-[#000000]">4.9/5</span>
+                    <span className="font-medium text-[#707070]">
+                      · Mentors from Google, Amazon &amp; top tech
+                    </span>
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 text-[#0B4045]">
+                    <HiShieldCheck className="h-4 w-4 text-[#34727D]" />
+                    <span>250+ Hiring Partners</span>
+                  </div>
+                </div>
               </div>
-              <div className="flex items-center gap-2">
-                 <FiBriefcase className="text-lg" /> Hands-on Projects
-              </div>
-              <div className="flex items-center gap-2">
-                 <FaMapMarkerAlt className="text-lg" /> 100% Placement Assistance
+
+              {/* Right Framed Midnight Editorial Card */}
+              <div className="lg:col-span-5">
+                <div className="group relative flex min-h-[360px] w-full flex-col justify-between overflow-hidden rounded-[28px] border-4 border-white bg-[#000F1B] p-5 shadow-[0_24px_60px_-20px_rgba(0,15,27,0.45)] sm:min-h-[420px] sm:p-7 lg:min-h-[480px]">
+                  <img
+                    src={studentImg}
+                    alt="AccenLearn Career Training"
+                    className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#000F1B]/95 via-[#000F1B]/55 to-[#000F1B]/25" />
+
+                  <div className="relative z-10 inline-flex w-fit items-center gap-2 rounded-full bg-[#FF3838] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white shadow-lg">
+                    <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                    Job-Ready Training
+                  </div>
+
+                  <div className="relative z-10 mt-20 sm:mt-28">
+                    <p className="mc-serif text-[20px] font-semibold leading-snug text-white sm:text-[24px] lg:text-[26px]">
+                      Bridging the gap between{" "}
+                      <span className="underline decoration-[#FF3838] decoration-4 underline-offset-4">
+                        college learning
+                      </span>{" "}
+                      and real job skills.
+                    </p>
+                    <div className="mt-4 inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-2.5 backdrop-blur-md">
+                      <div>
+                        <p className="text-[13px] font-bold text-white">1:1 Mentorship</p>
+                        <p className="text-[11px] text-[#D6DCEE]">
+                          Personalized project &amp; interview guidance
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
+          </div>
 
-            {/* Pills */}
-            <div className="flex flex-wrap gap-3">
-               <span className="px-5 py-2 rounded-full bg-[#e8f0fc] text-[#2a5b9b] text-sm font-bold">Tech / IT</span>
-               <span className="px-5 py-2 rounded-full bg-[#fce8e8] text-[#9b2a2a] text-sm font-bold">Management</span>
-               <span className="px-5 py-2 rounded-full bg-[#e8fce8] text-[#2a9b40] text-sm font-bold">Healthcare</span>
-               <span className="px-5 py-2 rounded-full bg-[#e8fce8] text-[#2a9b40] text-sm font-bold">Internship</span>
-            </div>
-
-            {/* CTA Button */}
-            <div className="pt-2">
-               <button 
-                  onClick={() => navigate('/programs/tech-it')}
-                  className="bg-[#faf9f6] border border-slate-300 text-slate-900 px-8 py-4 rounded-full font-bold hover:bg-slate-100 transition-colors flex items-center gap-3 shadow-sm w-fit"
+          {/* 5 Pastel Metric Tiles (signature Think School color harmony) */}
+          <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5">
+            {HERO_METRICS.map((item) => (
+              <div
+                key={item.label}
+                className="flex flex-col items-center justify-center rounded-[22px] border-2 border-white px-5 py-6 text-center shadow-[0_12px_30px_-20px_rgba(17,57,91,0.2)] transition duration-300 hover:-translate-y-1"
+                style={{ backgroundColor: item.bg }}
+              >
+                <p
+                  className="text-[32px] font-extrabold leading-none tracking-[-0.03em] sm:text-[38px]"
+                  style={{ color: item.text }}
                 >
-                  EXPLORE PROGRAMS <FaArrowRight />
-               </button>
-            </div>
-
-            {/* Trust Logos Section */}
-            <div className="pt-8 grid grid-cols-1 sm:grid-cols-3 gap-8 border-t border-slate-200 mt-6">
-               {/* Built by alumni from */}
-               <div>
-                 <p className="text-[10px] uppercase tracking-wider text-slate-500 font-bold mb-3">Mentors from:</p>
-                 <div className="flex items-center gap-4 opacity-80 grayscale">
-                    <span className="font-black text-xl tracking-tighter">Google</span>
-                    <span className="font-bold text-lg">Amazon</span>
-                 </div>
-               </div>
-               {/* Supported by */}
-               <div className="overflow-hidden w-[180px]">
-                 <p className="text-[10px] uppercase tracking-wider text-slate-500 font-bold mb-3">Placed students at:</p>
-                 <div className="animate-marquee gap-6 opacity-80 grayscale">
-                    {/* First set */}
-                    <span className="font-black text-xl italic text-blue-500">TCS</span>
-                    <span className="font-bold text-lg tracking-widest text-slate-800">Wipro</span>
-                    <span className="font-serif text-xl font-bold text-blue-800">Infosys</span>
-                    <span className="font-black text-xl text-blue-600 tracking-tighter">HCL</span>
-                    <span className="font-bold text-lg text-purple-700">Accenture</span>
-                    {/* Duplicate set for seamless looping */}
-                    <span className="font-black text-xl italic text-blue-500">TCS</span>
-                    <span className="font-bold text-lg tracking-widest text-slate-800">Wipro</span>
-                    <span className="font-serif text-xl font-bold text-blue-800">Infosys</span>
-                    <span className="font-black text-xl text-blue-600 tracking-tighter">HCL</span>
-                    <span className="font-bold text-lg text-purple-700">Accenture</span>
-                 </div>
-               </div>
-               {/* Backed by */}
-               <div>
-                 <p className="text-[10px] uppercase tracking-wider text-slate-500 font-bold mb-3">Industry Partners:</p>
-                 <div className="flex items-center gap-4 opacity-80 grayscale">
-                    <span className="font-black text-xl text-green-700">250+</span>
-                 </div>
-               </div>
-            </div>
-          </div>
-
-          {/* Right Column (Video Thumbnail) */}
-          <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] rounded-[24px] sm:rounded-[32px] overflow-hidden group shadow-2xl">
-             <img src={studentImg} alt="Student Video Thumbnail" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-             
-             {/* Dark Gradient Overlay */}
-             <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent pointer-events-none"></div>
-             
-             {/* Quote Text */}
-             <div className="absolute top-1/2 left-6 sm:left-10 -translate-y-1/2 w-[80%] sm:w-[70%]">
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium text-white leading-[1.2]">
-                   Bridging the gap between <br/> 
-                   <span className="font-bold underline decoration-blue-500 decoration-4 underline-offset-4">college learning</span> <br/> 
-                   and real job skills.
-                </h2>
-             </div>
-
-             {/* Name Tag */}
-             <div className="absolute bottom-6 right-6 bg-slate-900/70 backdrop-blur-md border border-white/10 p-3 sm:p-4 rounded-2xl">
-                <p className="text-white font-bold text-sm sm:text-base">1:1 Mentorship</p>
-                <p className="text-slate-300 text-xs sm:text-sm">Personalized Guidance</p>
-             </div>
-
-             {/* Duration Badge */}
-             <div className="absolute bottom-6 left-6 bg-[#2563eb] text-white px-3 py-1.5 rounded-full flex items-center gap-2 text-xs sm:text-sm font-bold shadow-lg">
-                <FaRegClock /> Job-Ready
-             </div>
+                  {item.value}
+                </p>
+                <p className="mt-2 text-[13px] font-bold text-[#242424] sm:text-[14px]">
+                  {item.label}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
+      </section>
 
-        {/* Bottom Section: 5 Cards Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-5 mt-12 w-full">
-           
-           {/* Card 1 */}
-           <div className="flex flex-col bg-[#faf9f6] rounded-[24px] overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-              <div className="h-32 md:h-40 w-full relative">
-                 <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=600&auto=format&fit=crop" alt="Learners" className="w-full h-full object-cover" />
-              </div>
-              <div className="p-3 md:p-5 flex items-center md:items-start gap-2 md:gap-4">
-                 <h3 className="text-2xl md:text-3xl font-black text-[#2563eb] leading-none tracking-tight">8k<span className="text-lg md:text-xl">+</span></h3>
-                 <p className="text-slate-900 font-bold leading-tight text-xs md:text-[15px]">Active<br/>Learners</p>
-              </div>
-           </div>
-           
-           {/* Card 2 */}
-           <div className="flex flex-col bg-[#faf9f6] rounded-[24px] overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-              <div className="h-32 md:h-40 w-full relative">
-                 <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=600&auto=format&fit=crop" alt="Domains" className="w-full h-full object-cover" />
-              </div>
-              <div className="p-3 md:p-5 flex items-center md:items-start gap-2 md:gap-4">
-                 <h3 className="text-3xl md:text-4xl font-black text-[#2563eb] leading-none">3</h3>
-                 <p className="text-slate-900 font-bold leading-tight text-xs md:text-[15px]">Main<br/>Domains</p>
-              </div>
-           </div>
-
-           {/* Card 3 */}
-           <div className="flex flex-col bg-[#faf9f6] rounded-[24px] overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-              <div className="h-32 md:h-40 w-full relative">
-                 <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=600&auto=format&fit=crop" alt="Hiring Partners" className="w-full h-full object-cover" />
-              </div>
-              <div className="p-3 md:p-5 flex items-center md:items-start gap-2 md:gap-4">
-                 <h3 className="text-3xl md:text-4xl font-black text-[#2563eb] leading-none tracking-tight">250<span className="text-lg md:text-2xl">+</span></h3>
-                 <p className="text-slate-900 font-bold leading-tight text-xs md:text-[15px]">Hiring<br/>Partners</p>
-              </div>
-           </div>
-
-           {/* Card 4 */}
-           <div className="flex flex-col bg-[#faf9f6] rounded-[24px] overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-              <div className="h-32 md:h-40 w-full relative">
-                 <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=600&auto=format&fit=crop" alt="Mentors" className="w-full h-full object-cover" />
-              </div>
-              <div className="p-3 md:p-5 flex items-center md:items-start gap-2 md:gap-4">
-                 <h3 className="text-3xl md:text-4xl font-black text-[#2563eb] leading-none tracking-tight">170<span className="text-lg md:text-2xl">+</span></h3>
-                 <p className="text-slate-900 font-bold leading-tight text-xs md:text-[15px]">Global<br/>Mentors</p>
-              </div>
-           </div>
-
-           {/* Card 5 */}
-           <div className="flex flex-col bg-[#faf9f6] rounded-[24px] overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
-              <div className="h-32 md:h-40 w-full relative">
-                 <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=600&auto=format&fit=crop" alt="Placements" className="w-full h-full object-cover" />
-              </div>
-              <div className="p-3 md:p-5 flex items-center md:items-start gap-2 md:gap-3">
-                 <h3 className="text-3xl md:text-4xl font-black text-[#2563eb] leading-none tracking-tight">300<span className="text-lg md:text-2xl">+</span></h3>
-                 <p className="text-slate-900 font-bold leading-tight text-xs md:text-[14px]">Alumni<br/>Placed</p>
-              </div>
-           </div>
-
-        </div>
-
-      </div>
-    </section>
+      {showApply && <AdvancedApplyPopup onClose={() => setShowApply(false)} />}
+    </div>
   );
 };
 
