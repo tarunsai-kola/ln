@@ -452,6 +452,31 @@ footer.mc-footer a.mc-footer-link:hover {
   color: #11395b;
 }
 
+/* Contact social & quick-link anchor helpers (outrank Ant Design's unlayered `a` reset) */
+.mc-root a.mc-contact-social {
+  color: #11395b;
+  background-color: #f8fafe;
+  border: 1.5px solid #e6ecf6;
+  transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.mc-root a.mc-contact-social:hover {
+  color: #ffffff;
+  background-color: #000f1b;
+  border-color: #000f1b;
+  transform: translateY(-2px);
+}
+
+.mc-root a.mc-contact-tile {
+  color: #11395b;
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.mc-root a.mc-contact-tile:hover {
+  color: #000f1b;
+  transform: translateY(-2px);
+}
+
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   .mc-logo-track,

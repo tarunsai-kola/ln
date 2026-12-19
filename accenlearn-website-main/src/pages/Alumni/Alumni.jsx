@@ -1,12 +1,18 @@
-import React, { useState } from "react";
-
-import TitleText from "../../components/TitleText";
+import React, { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import {
-  FaBriefcase, FaGraduationCap, FaMapMarkerAlt, FaStar,
-  FaUsers, FaBuilding, FaTrophy, FaRupeeSign,
+  FaArrowRight,
+  FaBuilding,
+  FaGraduationCap,
+  FaMapMarkerAlt,
+  FaRupeeSign,
+  FaStar,
+  FaTrophy,
+  FaUsers,
 } from "react-icons/fa";
-import { RiSearchLine } from "react-icons/ri";
-import BgImage from "../../assets/alumni/alumni_hero_bg.jpg";
+import { RiCloseLine, RiSearchLine } from "react-icons/ri";
+import "../workshop/masterclass/masterclassTheme.css";
+import { MarkerText, SectionPill } from "../workshop/masterclass/MarkerText";
 
 const alumniData = [
   { id: 1, name: "Aarav Sharma", role: "Software Engineer", company: "Infosys", pkg: 6.5, course: "Full Stack Development", location: "Bengaluru", year: 2026 },
@@ -117,305 +123,417 @@ const alumniData2 = [
 const allAlumni = [...alumniData, ...alumniData2];
 
 const getInitials = (name) =>
-  name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase();
+  name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 
 const avatarPalette = [
-  "#1e3a5f","#0d4a6b","#1b4332","#2d3748","#4a1942",
-  "#1a365d","#234e52","#322659","#3d1f00","#1c3d5a",
+  "#000F1B",
+  "#11395B",
+  "#0B4045",
+  "#1D4463",
+  "#5B274F",
+  "#6E3514",
+  "#325E75",
+  "#4A3F25",
 ];
 const getAvatarBg = (id) => avatarPalette[(id - 1) % avatarPalette.length];
 
 const getPkgInfo = (pkg) => {
-  if (pkg >= 7.5) return { label: "Top Package", dot: "#10b981", text: "#059669", bg: "#ecfdf5" };
-  if (pkg >= 6.5) return { label: "High Package", dot: "#3b82f6", text: "#2563eb", bg: "#eff6ff" };
-  if (pkg >= 5.5) return { label: "Good Package", dot: "#8b5cf6", text: "#7c3aed", bg: "#f5f3ff" };
-  return { label: "Package", dot: "#f59e0b", text: "#d97706", bg: "#fffbeb" };
+  if (pkg >= 7.5) {
+    return {
+      label: "Top Package",
+      dot: "#0F766E",
+      text: "#0B4045",
+      bg: "#ECF7F5",
+      border: "#CBE6E1",
+      bar: "#0B4045",
+    };
+  }
+  if (pkg >= 6.5) {
+    return {
+      label: "High Package",
+      dot: "#1D4463",
+      text: "#11395B",
+      bg: "#EEF5FF",
+      border: "#D6DCEE",
+      bar: "#11395B",
+    };
+  }
+  if (pkg >= 5.5) {
+    return {
+      label: "Good Package",
+      dot: "#9D174D",
+      text: "#5B274F",
+      bg: "#F7ECF4",
+      border: "#EBD6E6",
+      bar: "#5B274F",
+    };
+  }
+  return {
+    label: "Package",
+    dot: "#EA580C",
+    text: "#6E3514",
+    bg: "#FFF7F0",
+    border: "#FFE5D1",
+    bar: "#C2410C",
+  };
 };
 
 const packageFilters = ["All", "4-5 LPA", "5-6 LPA", "6-7 LPA", "7-8 LPA"];
 const yearFilters = ["All", "2026", "2025"];
+
+const STATS = [
+  { icon: FaUsers, value: "100+", label: "Alumni Placed", bg: "#ECF3F7", text: "#11395B" },
+  { icon: FaBuilding, value: "50+", label: "Top Companies", bg: "#ECF7F5", text: "#0B4045" },
+  { icon: FaRupeeSign, value: "8 LPA", label: "Highest Package", bg: "#F7ECF4", text: "#5B274F" },
+  { icon: FaTrophy, value: "100%", label: "Placement Rate", bg: "#FFEADB", text: "#6E3514" },
+];
 
 const Alumni = () => {
   const [search, setSearch] = useState("");
   const [selectedPkg, setSelectedPkg] = useState("All");
   const [selectedYear, setSelectedYear] = useState("All");
 
-  const filtered = allAlumni.filter((a) => {
-    const q = search.toLowerCase();
-    const matchSearch =
-      a.name.toLowerCase().includes(q) ||
-      a.company.toLowerCase().includes(q) ||
-      a.role.toLowerCase().includes(q) ||
-      a.course.toLowerCase().includes(q);
-    const matchPkg =
-      selectedPkg === "All" ||
-      (selectedPkg === "4-5 LPA" && a.pkg >= 4 && a.pkg < 5) ||
-      (selectedPkg === "5-6 LPA" && a.pkg >= 5 && a.pkg < 6) ||
-      (selectedPkg === "6-7 LPA" && a.pkg >= 6 && a.pkg < 7) ||
-      (selectedPkg === "7-8 LPA" && a.pkg >= 7 && a.pkg <= 8);
-    const matchYear = selectedYear === "All" || String(a.year) === selectedYear;
-    return matchSearch && matchPkg && matchYear;
-  });
+  const hasActiveFilters =
+    search.trim() !== "" || selectedPkg !== "All" || selectedYear !== "All";
 
-  const stats = [
-    { icon: FaUsers, value: "100+", label: "Alumni Placed", color: "#2563eb", bg: "#eff6ff" },
-    { icon: FaBuilding, value: "50+", label: "Top Companies", color: "#059669", bg: "#ecfdf5" },
-    { icon: FaRupeeSign, value: "8 LPA", label: "Highest Package", color: "#7c3aed", bg: "#f5f3ff" },
-    { icon: FaTrophy, value: "100%", label: "Placement Rate", color: "#d97706", bg: "#fffbeb" },
-  ];
+  const resetFilters = () => {
+    setSearch("");
+    setSelectedPkg("All");
+    setSelectedYear("All");
+  };
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return allAlumni.filter((a) => {
+      const matchSearch =
+        !q ||
+        a.name.toLowerCase().includes(q) ||
+        a.company.toLowerCase().includes(q) ||
+        a.role.toLowerCase().includes(q) ||
+        a.course.toLowerCase().includes(q) ||
+        a.location.toLowerCase().includes(q);
+      const matchPkg =
+        selectedPkg === "All" ||
+        (selectedPkg === "4-5 LPA" && a.pkg >= 4 && a.pkg < 5) ||
+        (selectedPkg === "5-6 LPA" && a.pkg >= 5 && a.pkg < 6) ||
+        (selectedPkg === "6-7 LPA" && a.pkg >= 6 && a.pkg < 7) ||
+        (selectedPkg === "7-8 LPA" && a.pkg >= 7 && a.pkg <= 8);
+      const matchYear = selectedYear === "All" || String(a.year) === selectedYear;
+      return matchSearch && matchPkg && matchYear;
+    });
+  }, [search, selectedPkg, selectedYear]);
 
   return (
-    <div style={{ minHeight: "100vh", paddingBottom: "5rem", background: "#f8fafc" }}>
-      
-      {/* Hero Section with Background */}
-      <div style={{
-        backgroundImage: `url(${BgImage})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        paddingBottom: "3rem",
-        borderBottom: "1px solid #e2e8f0",
-        position: "relative",
-      }}>
-        {/* Optional overlay to make text readable depending on image */}
-        <div style={{
-          position: "absolute", top: 0, left: 0, right: 0, bottom: 0,
-          backgroundColor: "rgba(255, 255, 255, 0.3)", // Light tint overlay reduced for more brightness
-          backdropFilter: "brightness(1.1)", // Increase brightness slightly
-          zIndex: 1
-        }}></div>
+    <div className="mc-root min-h-screen w-full antialiased selection:bg-[#FF3838]/15 selection:text-[#000F1B]">
+      {/* Hero Section */}
+      <section className="mc-grid-light mc-grain relative overflow-hidden pt-[110px] pb-14 md:pt-[132px] md:pb-20">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white" />
 
-        <div style={{ position: "relative", zIndex: 2 }}>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "0 1.25rem" }}>
-            
-            {/* Page Header */}
-            <div style={{ textAlign: "center", paddingTop: "2rem", marginBottom: "3rem" }}>
-              <TitleText
-                align="center"
-                title="Our Proud Alumni Network"
-                description="100+ students placed at leading Indian companies after completing AccenLearn programs — packages ranging from 4 LPA to 8 LPA."
-              />
+        <div className="mc-container relative z-10">
+          <div className="mc-halo-card rounded-[28px] bg-white/95 p-7 text-center backdrop-blur-sm sm:p-10 lg:rounded-[36px] lg:p-14">
+            <div className="mb-4 flex items-center justify-center gap-2 text-[13px] font-semibold text-[#707070]">
+              <Link to="/" className="transition hover:text-[#000000]">
+                Home
+              </Link>
+              <span>/</span>
+              <span className="font-bold text-[#11395B]">Alumni</span>
             </div>
 
-            {/* Stats Row */}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))", gap: "1rem" }}>
-              {stats.map((s, i) => (
-                <div key={i} style={{
-                  background: "#fff", borderRadius: "0.875rem",
-                  padding: "1.25rem 1.5rem",
-                  display: "flex", alignItems: "center", gap: "1rem",
-                  boxShadow: "0 4px 16px rgba(0,0,0,0.08)",
-                }}>
-                  <div style={{ width: "44px", height: "44px", borderRadius: "0.625rem", background: s.bg, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                    <s.icon style={{ fontSize: "1.2rem", color: s.color }} />
+            <SectionPill tone="ice">AccenLearn Alumni Network · 2025–2026</SectionPill>
+
+            <h1 className="mx-auto mt-5 max-w-4xl text-[34px] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#000000] sm:text-[46px] lg:text-[58px]">
+              Our Proud{" "}
+              <MarkerText variant="underline" color="#FF3838">
+                Alumni Network
+              </MarkerText>
+            </h1>
+
+            <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-[#535353] sm:text-[18px]">
+              100+ students placed at leading Indian companies after completing AccenLearn programs — packages ranging from 4 LPA to 8 LPA.
+            </p>
+
+            {/* 4 Pastel Outcome Stat Tiles */}
+            <div className="mx-auto mt-9 grid max-w-4xl grid-cols-2 gap-3.5 sm:grid-cols-4">
+              {STATS.map((st) => {
+                const Icon = st.icon;
+                return (
+                  <div
+                    key={st.label}
+                    className="rounded-[20px] border-2 border-white px-4 py-5 shadow-[0_10px_24px_-16px_rgba(17,57,91,0.2)]"
+                    style={{ backgroundColor: st.bg }}
+                  >
+                    <div
+                      className="mx-auto mb-2.5 flex h-9 w-9 items-center justify-center rounded-xl bg-white/80"
+                      style={{ color: st.text }}
+                    >
+                      <Icon className="text-[15px]" />
+                    </div>
+                    <p
+                      className="text-[26px] font-extrabold leading-none sm:text-[30px]"
+                      style={{ color: st.text }}
+                    >
+                      {st.value}
+                    </p>
+                    <p className="mt-1.5 text-[12px] font-bold text-[#242424]">
+                      {st.label}
+                    </p>
                   </div>
-                  <div>
-                    <div style={{ fontSize: "1.4rem", fontWeight: 800, color: "#0f172a", lineHeight: 1 }}>{s.value}</div>
-                    <div style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 600, marginTop: "0.2rem" }}>{s.label}</div>
-                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Midnight Bridge + Overlapping Directory Panel */}
+      <section className="relative bg-white pb-16 sm:pb-24">
+        <div className="mc-grid-dark relative overflow-hidden pt-16 pb-44 text-white sm:pt-20 sm:pb-52">
+          <div className="mc-container text-center">
+            <span className="inline-block rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.14em] text-[#B8CFE7]">
+              Placement Directory
+            </span>
+            <h2 className="mx-auto mt-4 max-w-3xl text-[28px] font-extrabold leading-[1.15] tracking-[-0.03em] text-white sm:text-[42px]">
+              Explore where our graduates work today
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-[15px] text-[#D6DCEE] sm:text-[16px]">
+              Search by name, company, role, course, or city — or filter by package range and batch year.
+            </p>
+          </div>
+        </div>
+
+        <div className="mc-container relative z-10 -mt-32 sm:-mt-36">
+          <div className="mc-halo-card rounded-[28px] bg-white p-5 sm:rounded-[34px] sm:p-8 lg:p-10">
+            {/* Search & Filters */}
+            <div className="rounded-[22px] border border-[#E6ECF6] bg-[#F8FAFE] p-4 sm:p-6">
+              <div className="relative">
+                <RiSearchLine className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#707070]" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search by name, company, role, course, or city..."
+                  className="w-full rounded-2xl border-[1.5px] border-[#D6DCEE] bg-white py-3.5 pl-12 pr-11 text-[14.5px] font-semibold text-[#070808] placeholder-[#707070]/80 outline-none transition focus:border-[#11395B] focus:ring-4 focus:ring-[#11395B]/10"
+                />
+                {search && (
+                  <button
+                    type="button"
+                    onClick={() => setSearch("")}
+                    aria-label="Clear search"
+                    className="absolute right-3.5 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#EEF5FF] text-[#11395B] transition hover:bg-[#D6DCEE]"
+                  >
+                    <RiCloseLine className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
+
+              <div className="mt-4 flex flex-col gap-3.5 lg:flex-row lg:items-center lg:justify-between">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="mr-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#707070]">
+                    Package:
+                  </span>
+                  {packageFilters.map((f) => {
+                    const isActive = selectedPkg === f;
+                    return (
+                      <button
+                        key={f}
+                        type="button"
+                        onClick={() => setSelectedPkg(f)}
+                        className={`cursor-pointer rounded-full px-4 py-1.5 text-[12.5px] font-bold transition ${
+                          isActive
+                            ? "bg-[#000F1B] text-white shadow-sm"
+                            : "border border-[#D6DCEE] bg-white text-[#11395B] hover:border-[#11395B]/40 hover:bg-[#EEF5FF]"
+                        }`}
+                      >
+                        {f}
+                      </button>
+                    );
+                  })}
                 </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
 
-      <div style={{ maxWidth: "1280px", margin: "3rem auto 0", padding: "0 1.25rem" }}>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="mr-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#707070]">
+                    Batch:
+                  </span>
+                  {yearFilters.map((f) => {
+                    const isActive = selectedYear === f;
+                    return (
+                      <button
+                        key={f}
+                        type="button"
+                        onClick={() => setSelectedYear(f)}
+                        className={`cursor-pointer rounded-full px-4 py-1.5 text-[12.5px] font-bold transition ${
+                          isActive
+                            ? "bg-[#FF3838] text-white shadow-sm"
+                            : "border border-[#FFE1D9] bg-[#FFF3F0] text-[#C92121] hover:border-[#FF3838]/50"
+                        }`}
+                      >
+                        {f}
+                      </button>
+                    );
+                  })}
 
-        {/* Filter Panel */}
-        <div style={{ background: "#fff", borderRadius: "1rem", border: "1px solid #e2e8f0", padding: "1.25rem 1.5rem", marginBottom: "2rem", boxShadow: "0 1px 3px rgba(0,0,0,0.04)" }}>
-          <div style={{ position: "relative", marginBottom: "1rem" }}>
-            <RiSearchLine style={{ position: "absolute", left: "0.875rem", top: "50%", transform: "translateY(-50%)", color: "#94a3b8", fontSize: "1rem" }} />
-            <input
-              type="text"
-              placeholder="Search by name, company, role or course..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              style={{
-                width: "100%", paddingLeft: "2.5rem", paddingRight: "1rem",
-                paddingTop: "0.65rem", paddingBottom: "0.65rem",
-                borderRadius: "0.625rem", border: "1.5px solid #e2e8f0",
-                background: "#f8fafc", fontSize: "0.825rem", fontWeight: 500,
-                color: "#0f172a", outline: "none", boxSizing: "border-box", fontFamily: "inherit",
-              }}
-            />
-          </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", alignItems: "center" }}>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", alignItems: "center" }}>
-              <span style={{ fontSize: "0.68rem", fontWeight: 700, color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.08em" }}>Package:</span>
-              {packageFilters.map((f) => (
-                <button key={f} onClick={() => setSelectedPkg(f)} style={{
-                  padding: "0.3rem 0.8rem", borderRadius: "999px", fontSize: "0.72rem", fontWeight: 700,
-                  cursor: "pointer", transition: "all 0.15s",
-                  border: selectedPkg === f ? "1.5px solid #1d4ed8" : "1.5px solid #e2e8f0",
-                  background: selectedPkg === f ? "#1d4ed8" : "#fff",
-                  color: selectedPkg === f ? "#fff" : "#64748b",
-                }}>{f}</button>
-              ))}
-            </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", alignItems: "center" }}>
-              <span style={{ fontSize: "0.68rem", fontWeight: 700, color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.08em" }}>Batch:</span>
-              {yearFilters.map((f) => (
-                <button key={f} onClick={() => setSelectedYear(f)} style={{
-                  padding: "0.3rem 0.8rem", borderRadius: "999px", fontSize: "0.72rem", fontWeight: 700,
-                  cursor: "pointer", transition: "all 0.15s",
-                  border: selectedYear === f ? "1.5px solid #059669" : "1.5px solid #e2e8f0",
-                  background: selectedYear === f ? "#059669" : "#fff",
-                  color: selectedYear === f ? "#fff" : "#64748b",
-                }}>{f}</button>
-              ))}
-            </div>
-            {/* <div style={{ marginLeft: "auto", fontSize: "0.8rem", color: "#64748b", fontWeight: 500 }}>
-              <strong style={{ color: "#0f172a" }}>{filtered.length}</strong> of 100 alumni
-              {(search || selectedPkg !== "All" || selectedYear !== "All") && (
-                <button onClick={() => { setSearch(""); setSelectedPkg("All"); setSelectedYear("All"); }}
-                  style={{ marginLeft: "0.75rem", fontSize: "0.72rem", color: "#1d4ed8", fontWeight: 700, background: "none", border: "none", cursor: "pointer", textDecoration: "underline" }}>
-                  Clear
-                </button>
-              )}
-            </div> */}
-          </div>
-        </div>
+                  <span className="mc-mono ml-1 rounded-full border border-[#D6DCEE] bg-white px-3 py-1 text-[12px] font-bold text-[#11395B]">
+                    {filtered.length} / {allAlumni.length}
+                  </span>
 
-        {/* Alumni Cards */}
-        {filtered.length > 0 ? (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(255px, 1fr))", gap: "1rem" }}>
-            {filtered.map((alumni, index) => {
-              const pkgInfo = getPkgInfo(alumni.pkg);
-              return (
-                <div
-                  key={alumni.id}
-                  data-aos="fade-up"
-                  data-aos-delay={(index % 12) * 40}
-                  style={{
-                    background: "#fff", borderRadius: "1rem",
-                    border: "none",
-                    boxShadow: "0 2px 12px rgba(15,23,42,0.08)",
-                    overflow: "hidden", transition: "all 0.22s ease",
-                    display: "flex", flexDirection: "column",
-                  }}
-                  onMouseEnter={e => { e.currentTarget.style.boxShadow = "0 10px 36px rgba(15,23,42,0.14)"; e.currentTarget.style.transform = "translateY(-4px)"; }}
-                  onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 2px 12px rgba(15,23,42,0.08)"; e.currentTarget.style.transform = "translateY(0)"; }}
+                  {hasActiveFilters && (
+                    <button
+                      type="button"
+                      onClick={resetFilters}
+                      className="cursor-pointer text-[12.5px] font-extrabold text-[#FF3838] underline-offset-2 transition hover:underline"
+                    >
+                      Reset
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Alumni Cards Grid */}
+            {filtered.length > 0 ? (
+              <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {filtered.map((alumni) => {
+                  const pkgInfo = getPkgInfo(alumni.pkg);
+                  return (
+                    <article
+                      key={alumni.id}
+                      className="group flex flex-col overflow-hidden rounded-[22px] border border-[#E6ECF6] bg-[#F8FAFE] transition duration-300 hover:-translate-y-1 hover:border-[#B8CFE7] hover:bg-white hover:shadow-[0_18px_38px_-20px_rgba(17,57,91,0.2)]"
+                    >
+                      {/* Subtle tier accent bar */}
+                      <div
+                        className="h-[3px] w-full"
+                        style={{ backgroundColor: pkgInfo.bar }}
+                      />
+
+                      <div className="flex flex-grow flex-col p-5">
+                        {/* Avatar + Identity + Batch */}
+                        <div className="flex items-start gap-3">
+                          <div
+                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] text-[14px] font-extrabold tracking-wide text-white shadow-sm"
+                            style={{ backgroundColor: getAvatarBg(alumni.id) }}
+                          >
+                            {getInitials(alumni.name)}
+                          </div>
+
+                          <div className="min-w-0 flex-1">
+                            <h3 className="truncate text-[15.5px] font-extrabold leading-tight text-[#070808]">
+                              {alumni.name}
+                            </h3>
+                            <p className="mt-0.5 truncate text-[12.5px] font-semibold text-[#535353]">
+                              {alumni.role}
+                            </p>
+                          </div>
+
+                          <span className="mc-mono shrink-0 rounded-lg border border-[#D6DCEE] bg-white px-2 py-0.5 text-[11px] font-bold text-[#11395B]">
+                            {alumni.year}
+                          </span>
+                        </div>
+
+                        <div className="my-4 h-px w-full bg-[#E6ECF6]" />
+
+                        {/* Placement Details */}
+                        <div className="flex-grow space-y-2 text-[13px] text-[#535353]">
+                          <p className="flex items-center gap-2 font-bold text-[#11395B]">
+                            <FaBuilding className="h-3 w-3 shrink-0 text-[#325E75]" />
+                            <span className="truncate">{alumni.company}</span>
+                          </p>
+                          <p className="flex items-start gap-2">
+                            <FaGraduationCap className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#325E75]" />
+                            <span className="leading-snug">{alumni.course}</span>
+                          </p>
+                          <p className="flex items-center gap-2">
+                            <FaMapMarkerAlt className="h-3 w-3 shrink-0 text-[#325E75]" />
+                            <span>{alumni.location}</span>
+                          </p>
+                        </div>
+
+                        {/* Package Footer */}
+                        <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#E6ECF6] pt-3.5">
+                          <span
+                            className="inline-flex items-center gap-1.5 text-[11.5px] font-bold"
+                            style={{ color: pkgInfo.text }}
+                          >
+                            <span
+                              className="h-2 w-2 rounded-full"
+                              style={{ backgroundColor: pkgInfo.dot }}
+                            />
+                            {pkgInfo.label}
+                          </span>
+                          <span
+                            className="mc-mono rounded-full border px-3 py-1 text-[12.5px] font-extrabold"
+                            style={{
+                              backgroundColor: pkgInfo.bg,
+                              borderColor: pkgInfo.border,
+                              color: pkgInfo.text,
+                            }}
+                          >
+                            ₹{alumni.pkg} LPA
+                          </span>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="mt-8 rounded-[24px] border border-dashed border-[#D6DCEE] bg-[#F8FAFE] py-16 text-center">
+                <FaUsers className="mx-auto mb-3 text-4xl text-[#B8CFE7]" />
+                <p className="text-[16px] font-bold text-[#11395B]">
+                  No matching alumni found
+                </p>
+                <p className="mt-1 text-[14px] text-[#707070]">
+                  Try adjusting your search keywords, package range, or batch year.
+                </p>
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="mc-btn-primary mt-5 inline-flex cursor-pointer items-center gap-2 px-7 py-3 text-[14px]"
                 >
-                  {/* Top accent bar */}
-                  <div style={{ height: "3px", background: "linear-gradient(90deg,#1d4ed8,#7c3aed,#059669)" }} />
-
-                  <div style={{ padding: "1.1rem" }}>
-                    {/* Top row: avatar + info + year */}
-                    <div style={{ display: "flex", alignItems: "flex-start", gap: "0.75rem", marginBottom: "0.875rem" }}>
-                      <div style={{
-                        width: "44px", height: "44px", borderRadius: "0.5rem",
-                        background: getAvatarBg(alumni.id), flexShrink: 0,
-                        display: "flex", alignItems: "center", justifyContent: "center",
-                        color: "#fff", fontWeight: 800, fontSize: "0.9rem",
-                        letterSpacing: "0.02em", boxShadow: "0 2px 8px rgba(0,0,0,0.2)",
-                      }}>
-                        {getInitials(alumni.name)}
-                      </div>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontWeight: 800, fontSize: "0.875rem", color: "#0f172a", lineHeight: 1.2, marginBottom: "0.15rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                          {alumni.name}
-                        </div>
-                        <div style={{ fontSize: "0.7rem", color: "#64748b", fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                          {alumni.role}
-                        </div>
-                      </div>
-                      <div style={{
-                        fontSize: "0.6rem", fontWeight: 800, color: "#94a3b8",
-                        background: "#f1f5f9", border: "1px solid #e2e8f0",
-                        borderRadius: "0.35rem", padding: "0.18rem 0.45rem",
-                        whiteSpace: "nowrap", flexShrink: 0,
-                      }}>
-                        {alumni.year}
-                      </div>
-                    </div>
-
-                    {/* Divider */}
-                    <div style={{ height: "1px", background: "#f1f5f9", marginBottom: "0.75rem" }} />
-
-                    {/* Details */}
-                    <div style={{ display: "flex", flexDirection: "column", gap: "0.45rem" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                        <FaBuilding style={{ color: "#94a3b8", fontSize: "0.65rem", flexShrink: 0 }} />
-                        <span style={{ fontSize: "0.78rem", fontWeight: 700, color: "#1e293b", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                          {alumni.company}
-                        </span>
-                      </div>
-                      <div style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem" }}>
-                        <FaGraduationCap style={{ color: "#94a3b8", fontSize: "0.65rem", flexShrink: 0, marginTop: "0.15rem" }} />
-                        <span style={{ fontSize: "0.7rem", color: "#64748b", fontWeight: 500, lineHeight: 1.35 }}>
-                          {alumni.course}
-                        </span>
-                      </div>
-                      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                        <FaMapMarkerAlt style={{ color: "#94a3b8", fontSize: "0.65rem", flexShrink: 0 }} />
-                        <span style={{ fontSize: "0.7rem", color: "#64748b", fontWeight: 500 }}>{alumni.location}</span>
-                      </div>
-                    </div>
-
-                    {/* Package footer */}
-                    <div style={{
-                      marginTop: "0.875rem", paddingTop: "0.75rem",
-                      borderTop: "1px solid #f1f5f9",
-                      display: "flex", alignItems: "center", justifyContent: "space-between",
-                    }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: "0.35rem" }}>
-                        <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: pkgInfo.dot }} />
-                        <span style={{ fontSize: "0.65rem", color: pkgInfo.text, fontWeight: 700 }}>{pkgInfo.label}</span>
-                      </div>
-                      <div style={{
-                        background: pkgInfo.bg, border: "1.5px solid " + pkgInfo.dot + "40",
-                        borderRadius: "0.4rem", padding: "0.25rem 0.65rem",
-                        fontSize: "0.78rem", fontWeight: 800, color: pkgInfo.text,
-                      }}>
-                        &#8377;{alumni.pkg} LPA
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+                  Reset Filters
+                </button>
+              </div>
+            )}
           </div>
-        ) : (
-          <div style={{ textAlign: "center", padding: "5rem 0" }}>
-            <FaUsers style={{ fontSize: "2.5rem", color: "#cbd5e1", marginBottom: "0.75rem" }} />
-            <p style={{ color: "#64748b", fontWeight: 600 }}>No alumni found. <button onClick={() => { setSearch(""); setSelectedPkg("All"); setSelectedYear("All"); }} style={{ color: "#1d4ed8", fontWeight: 700, background: "none", border: "none", cursor: "pointer", textDecoration: "underline" }}>Reset</button></p>
-          </div>
-        )}
+        </div>
+      </section>
 
-        {/* CTA */}
-        <div style={{
-          marginTop: "4rem",
-          background: "linear-gradient(135deg,#0f172a 0%,#1e3a5f 55%,#1d4ed8 100%)",
-          borderRadius: "1.25rem", padding: "3.5rem 2rem",
-          textAlign: "center", color: "#fff",
-          boxShadow: "0 16px 48px rgba(29,78,216,0.28)",
-          position: "relative", overflow: "hidden",
-        }}>
-          <div style={{ position: "absolute", top: "-50px", right: "-50px", width: "180px", height: "180px", borderRadius: "50%", background: "rgba(255,255,255,0.03)" }} />
-          <div style={{ position: "absolute", bottom: "-40px", left: "-40px", width: "150px", height: "150px", borderRadius: "50%", background: "rgba(255,255,255,0.03)" }} />
-          <div style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)", borderRadius: "999px", padding: "0.35rem 0.9rem", fontSize: "0.65rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#93c5fd", marginBottom: "1rem" }}>
-            <FaStar style={{ color: "#fcd34d" }} /> Placement Driven Education
-          </div>
-          <h2 style={{ fontSize: "1.8rem", fontWeight: 800, margin: "0 0 0.75rem", lineHeight: 1.2 }}>Be Our Next Success Story</h2>
-          <p style={{ color: "#93c5fd", fontSize: "0.95rem", maxWidth: "480px", margin: "0 auto 1.75rem", lineHeight: 1.7 }}>
+      {/* Final Midnight CTA */}
+      <section className="mc-grid-dark relative overflow-hidden py-20 text-white sm:py-24">
+        <div className="mc-container-faq text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.14em] text-[#B8CFE7]">
+            <FaStar className="text-[#FFBD2E]" />
+            Placement Driven Education
+          </span>
+          <h2 className="mt-5 text-[30px] font-extrabold leading-[1.15] tracking-[-0.03em] text-white sm:text-[44px]">
+            Be Our Next Success Story
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-[#D6DCEE] sm:text-[17px]">
             Join AccenLearn programs and land your dream job at top Indian companies with packages from 4 to 8 LPA.
           </p>
-          <button
-            onClick={() => window.location.href = "/contact"}
-            style={{
-              background: "#fff", color: "#1d4ed8", fontWeight: 800, fontSize: "0.8rem",
-              padding: "0.8rem 2.2rem", borderRadius: "999px", border: "none", cursor: "pointer",
-              letterSpacing: "0.07em", textTransform: "uppercase",
-              boxShadow: "0 4px 16px rgba(0,0,0,0.2)", transition: "all 0.2s",
-            }}
-            onMouseEnter={e => { e.currentTarget.style.background = "#dbeafe"; e.currentTarget.style.transform = "scale(1.04)"; }}
-            onMouseLeave={e => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.transform = "scale(1)"; }}
-          >
-            Enroll Now
-          </button>
-        </div>
 
-      </div>
+          <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <Link
+              to="/contact"
+              className="mc-btn-primary inline-flex w-full items-center justify-center gap-2.5 px-10 py-4 text-[16px] sm:w-auto"
+              style={{ boxShadow: "0 0 26px rgba(254, 47, 47, 0.35)" }}
+            >
+              <span>Enroll Now</span>
+              <FaArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link
+              to="/#programs"
+              className="mc-btn-ghost-dark inline-flex w-full items-center justify-center gap-2 px-8 py-4 text-[15px] sm:w-auto"
+            >
+              Browse Programs
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

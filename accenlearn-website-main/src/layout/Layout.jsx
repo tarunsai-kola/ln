@@ -124,18 +124,24 @@ const Layout = () => {
         <Link
           to="/internship-apply"
           aria-label="Apply for Internship"
-          className="fixed right-0 top-1/2 z-50 -translate-y-1/2 flex items-center justify-center rounded-l-lg border border-r-0 px-2.5 py-4 sm:px-3 sm:py-5 shadow-2xl transition-all duration-300 hover:pr-4"
+          className="fixed right-0 top-1/2 z-50 -translate-y-1/2 flex flex-col items-center justify-center gap-2 rounded-l-xl border border-r-0 px-2.5 py-4 sm:px-3 sm:py-5 transition-all duration-300 hover:pr-4"
           style={{
-            backgroundColor: "#6F4E37",
-            color: "#E6E0F0",
-            borderColor: "rgba(230, 224, 240, 0.45)",
+            backgroundColor: "#FF3838",
+            color: "#FFFFFF",
+            borderColor: "rgba(255, 255, 255, 0.3)",
+            boxShadow: "-6px 8px 28px -6px rgba(255, 56, 56, 0.45)",
           }}
         >
           <span
-            className="text-[11px] sm:text-xs font-black uppercase tracking-[0.2em] select-none"
+            className="h-1.5 w-1.5 rounded-full"
+            style={{ backgroundColor: "#FFFFFF" }}
+          />
+          <span
+            className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.2em] select-none"
             style={{
               writingMode: "vertical-rl",
               transform: "rotate(180deg)",
+              color: "#FFFFFF",
             }}
           >
             Internship
@@ -198,7 +204,7 @@ const Layout = () => {
 
       {/* Page content */}
       <main
-        className={`min-h-inherit mx-auto w-full ${location.pathname === "/" || location.pathname === "/leadership" || location.pathname === "/mentor" || location.pathname === "/collaboration" || location.pathname.startsWith("/programs/") || isInternshipPage
+        className={`min-h-inherit mx-auto w-full ${location.pathname === "/" || location.pathname === "/leadership" || location.pathname === "/mentor" || location.pathname === "/collaboration" || location.pathname === "/alumni" || location.pathname === "/contact" || location.pathname.startsWith("/programs/") || isInternshipPage
           ? ""
           : "max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 pt-[155px] sm:pt-[165px] lg:pt-[175px]"
           }`}

@@ -190,7 +190,7 @@ const Leadership = () => {
         </div>
       </section>
 
-      {/* Founder, CEO & Co-Founder Editorial Spotlights */}
+      {/* Founder, Co-Founder & CEO Editorial Spotlights */}
       <section className="bg-white py-12 sm:py-20">
         <div className="mc-container space-y-8 sm:space-y-10">
           {/* Founder Card — Soft Periwinkle Wash */}
@@ -236,53 +236,20 @@ const Leadership = () => {
             </div>
           </div>
 
-          {/* CEO Card — Fresh Mint Teal Wash */}
-          <div
-            className="overflow-hidden rounded-[28px] border-2 border-white p-7 shadow-[0_18px_48px_-24px_rgba(11,64,69,0.18)] sm:p-10 lg:p-12"
-            style={{ background: "linear-gradient(180deg, #ECF7F5 0%, #F4FBF9 100%)" }}
-          >
+          {/* Co-Founder Card — Warm Peach Wash */}
+          <div className="overflow-hidden rounded-[28px] border-2 border-white bg-[#FFF7F0] p-7 shadow-[0_18px_48px_-24px_rgba(124,62,36,0.16)] sm:p-10 lg:p-12">
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
               <div className="order-2 flex justify-center lg:order-1 lg:col-span-5 lg:justify-start">
                 <div className="w-full max-w-[400px] overflow-hidden rounded-[26px] border-4 border-white bg-white/80 p-3 shadow-xl">
                   <img
-                    src={ExecutiveDirectorImage}
-                    alt="Sai Raghava — CEO"
+                    src={CoFounderImage}
+                    alt="Akhila — Co-Founder & COO"
                     className="h-auto w-full rounded-[18px] object-contain transition-transform duration-500 hover:scale-[1.03]"
                   />
                 </div>
               </div>
 
               <div className="order-1 space-y-5 lg:order-2 lg:col-span-7">
-                <span className="inline-block rounded-full bg-white px-4 py-1.5 text-[12px] font-bold uppercase tracking-wider text-[#0B4045] shadow-sm">
-                  Executive Leadership
-                </span>
-                <h2 className="text-[28px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#000000] sm:text-[38px] lg:text-[42px]">
-                  Leading Strategy &amp;{" "}
-                  <MarkerText variant="underline" color="#FF3838">
-                    High-Performance Culture
-                  </MarkerText>
-                </h2>
-                <p className="text-[15px] leading-relaxed text-[#242424] sm:text-[17px]">
-                  Leads the organization&apos;s overarching strategy and operational framework to foster a high-performance culture across all departments. Drives sustainable growth through visionary leadership and ensures the mission of empowerment is achieved. Ensures that every team member is aligned with core values and strategic business objectives. Works to create a collaborative ecosystem that inspires professional excellence and development. Oversees high-level decision-making and resource management to optimize organizational performance.
-                </p>
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <div className="rounded-[16px] bg-white px-5 py-3 shadow-sm">
-                    <p className="text-[18px] font-extrabold tracking-tight text-[#000000]">
-                      SAI RAGHAVA
-                    </p>
-                    <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#FF3838]">
-                      CEO
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Co-Founder Card — Warm Peach Wash */}
-          <div className="overflow-hidden rounded-[28px] border-2 border-white bg-[#FFF7F0] p-7 shadow-[0_18px_48px_-24px_rgba(124,62,36,0.16)] sm:p-10 lg:p-12">
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-              <div className="space-y-5 lg:col-span-7">
                 <span className="inline-block rounded-full bg-white px-4 py-1.5 text-[12px] font-bold uppercase tracking-wider text-[#754632] shadow-sm">
                   Strategic Partnerships
                 </span>
@@ -307,12 +274,45 @@ const Leadership = () => {
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+
+          {/* CEO Card — Fresh Mint Teal Wash */}
+          <div
+            className="overflow-hidden rounded-[28px] border-2 border-white p-7 shadow-[0_18px_48px_-24px_rgba(11,64,69,0.18)] sm:p-10 lg:p-12"
+            style={{ background: "linear-gradient(180deg, #ECF7F5 0%, #F4FBF9 100%)" }}
+          >
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+              <div className="space-y-5 lg:col-span-7">
+                <span className="inline-block rounded-full bg-white px-4 py-1.5 text-[12px] font-bold uppercase tracking-wider text-[#0B4045] shadow-sm">
+                  Executive Leadership
+                </span>
+                <h2 className="text-[28px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#000000] sm:text-[38px] lg:text-[42px]">
+                  Leading Strategy &amp;{" "}
+                  <MarkerText variant="underline" color="#FF3838">
+                    High-Performance Culture
+                  </MarkerText>
+                </h2>
+                <p className="text-[15px] leading-relaxed text-[#242424] sm:text-[17px]">
+                  Leads the organization&apos;s overarching strategy and operational framework to foster a high-performance culture across all departments. Drives sustainable growth through visionary leadership and ensures the mission of empowerment is achieved. Ensures that every team member is aligned with core values and strategic business objectives. Works to create a collaborative ecosystem that inspires professional excellence and development. Oversees high-level decision-making and resource management to optimize organizational performance.
+                </p>
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <div className="rounded-[16px] bg-white px-5 py-3 shadow-sm">
+                    <p className="text-[18px] font-extrabold tracking-tight text-[#000000]">
+                      SAI RAGHAVA
+                    </p>
+                    <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#FF3838]">
+                      CEO
+                    </p>
+                  </div>
+                </div>
+              </div>
 
               <div className="flex justify-center lg:col-span-5 lg:justify-end">
                 <div className="w-full max-w-[400px] overflow-hidden rounded-[26px] border-4 border-white bg-white/80 p-3 shadow-xl">
                   <img
-                    src={CoFounderImage}
-                    alt="Akhila — Co-Founder & COO"
+                    src={ExecutiveDirectorImage}
+                    alt="Sai Raghava — CEO"
                     className="h-auto w-full rounded-[18px] object-contain transition-transform duration-500 hover:scale-[1.03]"
                   />
                 </div>

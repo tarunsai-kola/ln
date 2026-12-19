@@ -1,361 +1,506 @@
-/* eslint-disable react/prop-types, no-unused-vars */
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import axios from "axios";
-import { IMAGE_HELPER } from "../shared/ImageHelper";
-import SubhraImg from "../assets/LeaderShip/technical-advisor.png";
-import RudraImg from "../assets/LeaderShip/Operation head.png";
-import RohanImg from "../assets/LeaderShip/marketing-head.png";
-import RajaImg from "../assets/LeaderShip/executivedirector.png";
-import PrabhleenImg from "../assets/LeaderShip/anjali-a.png";
 import toast from "react-hot-toast";
-import { FaUser, FaPhone, FaEnvelope, FaBriefcase, FaGraduationCap, FaBullseye, FaCheckCircle, FaChevronDown } from "react-icons/fa";
+import {
+  FaArrowRight,
+  FaBullseye,
+  FaCheckCircle,
+  FaChevronDown,
+  FaEnvelope,
+  FaPhone,
+  FaUser,
+  FaWhatsapp,
+} from "react-icons/fa";
+import { RiCloseLine } from "react-icons/ri";
+import { IMAGE_HELPER } from "../shared/ImageHelper";
+import "../pages/workshop/masterclass/masterclassTheme.css";
+import { MarkerText } from "../pages/workshop/masterclass/MarkerText";
 
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
-// Custom Select Component for a more professional look
-const CustomSelect = ({ label, icon, options, name, value, onChange, placeholder, required }) => {
-    const [isOpen, setIsOpen] = useState(false);
-    const dropdownRef = useRef(null);
+const PROGRAM_OPTIONS = [
+  { value: "Artificial Intelligence", label: "Artificial Intelligence" },
+  { value: "Data Structures and Algorithms", label: "Data Structures and Algorithms" },
+  { value: "Full Stack Software Development", label: "Full Stack Software Development" },
+  { value: "Machine Learning", label: "Machine Learning" },
+  { value: "Data Science", label: "Data Science" },
+  { value: "Cloud Computing", label: "Cloud Computing" },
+  { value: "Cyber Security", label: "Cyber Security" },
+  { value: "Data Analytics", label: "Data Analytics" },
+  { value: "DevOps", label: "DevOps" },
+  { value: "SQL", label: "SQL" },
+  { value: "Digital Marketing", label: "Digital Marketing" },
+  { value: "Human Resource", label: "Human Resource" },
+  { value: "Finance", label: "Finance" },
+  { value: "Business Analytics", label: "Business Analytics" },
+  { value: "Stock Market", label: "Stock Market" },
+  { value: "Graphics Designing", label: "Graphics Designing" },
+  { value: "Psychology", label: "Psychology" },
+  { value: "Medical Coding", label: "Medical Coding" },
+];
 
-    useEffect(() => {
-        const handleClickOutside = (event) => {
-            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-                setIsOpen(false);
-            }
-        };
-        document.addEventListener("mousedown", handleClickOutside);
-        return () => document.removeEventListener("mousedown", handleClickOutside);
-    }, []);
+const GOAL_OPTIONS = [
+  { value: "Career Transition", label: "Career Transition" },
+  { value: "Upskilling", label: "Upskilling" },
+  { value: "Other", label: "Other" },
+];
 
-    const selectedOption = options.find(opt => opt.value === value);
+const HIGHLIGHTS = [
+  {
+    title: "Premium Curriculum",
+    desc: "Crafted by Top 1% Engineers",
+    accent: "#FF8A8A",
+    chipBg: "rgba(255, 56, 56, 0.16)",
+  },
+  {
+    title: "AI-First Approach",
+    desc: "Build with GenAI & Modern Stacks",
+    accent: "#7EE7D5",
+    chipBg: "rgba(20, 184, 166, 0.18)",
+  },
+  {
+    title: "Elite Network",
+    desc: "Direct referrals to 500+ partners",
+    accent: "#B8CFE7",
+    chipBg: "rgba(184, 207, 231, 0.16)",
+  },
+];
 
-    return (
-        <div className={`relative group ${isOpen ? 'z-[1001]' : 'z-[1]'}`} ref={dropdownRef}>
-            <label className="text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 block ml-1 flex items-center gap-2">
-                {icon} {label}
-            </label>
-            <div 
-                onClick={() => setIsOpen(!isOpen)}
-                className={`w-full px-4 py-3 bg-slate-50 border ${isOpen ? 'border-emerald-600 ring-4 ring-emerald-600/5' : 'border-slate-200'} rounded-xl cursor-pointer flex items-center justify-between transition-all hover:bg-white`}
-            >
-                <span className={`text-sm font-medium ${!value ? 'text-slate-400' : 'text-slate-900'}`}>
-                    {selectedOption ? selectedOption.label : placeholder}
-                </span>
-                <FaChevronDown className={`text-slate-400 text-xs transition-transform duration-300 ${isOpen ? 'rotate-180 text-emerald-600' : ''}`} />
-            </div>
+// Custom scrollable select matching the masterclass input tokens
+const CustomSelect = ({ label, icon, options, name, value, onChange, placeholder, openUp = false }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef(null);
 
-            {isOpen && (
-                <div className="absolute z-[1002] top-[calc(100%+8px)] left-0 w-full bg-white border border-slate-100 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.08)] py-2 animate-in fade-in slide-in-from-top-2 duration-200">
-                    {options.map((opt) => (
-                        <div
-                            key={opt.value}
-                            onClick={() => {
-                                onChange({ target: { name, value: opt.value } });
-                                setIsOpen(false);
-                            }}
-                            className={`px-4 py-2.5 text-sm cursor-pointer transition-colors flex items-center justify-between ${value === opt.value ? 'bg-emerald-50 text-emerald-600 font-bold' : 'text-slate-600 hover:bg-slate-50'}`}
-                        >
-                            {opt.label}
-                            {value === opt.value && <FaCheckCircle className="text-xs" />}
-                        </div>
-                    ))}
-                </div>
-            )}
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const selectedOption = options.find((opt) => opt.value === value);
+
+  return (
+    <div className={`relative ${isOpen ? "z-[1001]" : "z-[1]"}`} ref={dropdownRef}>
+      <label className="mb-1.5 ml-0.5 flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.11em] text-[#11395B]">
+        {icon}
+        <span>{label}</span>
+      </label>
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        className={`flex w-full cursor-pointer items-center justify-between rounded-2xl border-[1.5px] px-4 py-3 text-left transition ${
+          isOpen
+            ? "border-[#11395B] bg-white ring-4 ring-[#11395B]/10"
+            : "border-[#D6DCEE] bg-[#F8FAFE] hover:border-[#B8CFE7] hover:bg-white"
+        }`}
+      >
+        <span
+          className={`truncate pr-3 text-[14px] font-semibold ${
+            !value ? "text-[#707070]/80" : "text-[#070808]"
+          }`}
+        >
+          {selectedOption ? selectedOption.label : placeholder}
+        </span>
+        <FaChevronDown
+          className={`h-3 w-3 shrink-0 transition-transform duration-200 ${
+            isOpen ? "rotate-180 text-[#FF3838]" : "text-[#707070]"
+          }`}
+        />
+      </button>
+
+      {isOpen && (
+        <div
+          className={`mc-popup-scroll absolute left-0 z-[1002] max-h-52 w-full overflow-y-auto rounded-2xl border border-[#D6DCEE] bg-white p-1.5 shadow-[0_18px_48px_-14px_rgba(17,57,91,0.28)] ${
+            openUp ? "bottom-[calc(100%+6px)]" : "top-[calc(100%+6px)]"
+          }`}
+        >
+          {options.map((opt) => {
+            const isSelected = value === opt.value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => {
+                  onChange({ target: { name, value: opt.value } });
+                  setIsOpen(false);
+                }}
+                className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-[13.5px] transition ${
+                  isSelected
+                    ? "bg-[#FFF3F0] font-bold text-[#C92121]"
+                    : "font-medium text-[#23201B] hover:bg-[#F4F7FF] hover:text-[#11395B]"
+                }`}
+              >
+                <span className="truncate">{opt.label}</span>
+                {isSelected && <FaCheckCircle className="h-3.5 w-3.5 shrink-0 text-[#FF3838]" />}
+              </button>
+            );
+          })}
         </div>
-    );
+      )}
+    </div>
+  );
 };
 
 const AdvancedApplyPopup = ({ onClose, initialDomain = "", onSuccess, popupType = "apply" }) => {
-    const [formData, setFormData] = useState({
-        name: "",
-        email: "",
-        number: "",
-        currentRole: "",
-        experience: "",
-        goal: "",
-        interestedDomain: initialDomain,
-    });
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    number: "",
+    currentRole: "",
+    experience: "",
+    goal: "",
+    interestedDomain: initialDomain,
+  });
+  const [loading, setLoading] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
 
-    const [loading, setLoading] = useState(false);
-    const [isSuccess, setIsSuccess] = useState(false);
-
-    const handleInputChange = (e) => {
-        const { name, value } = e.target;
-        setFormData({ ...formData, [name]: value });
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key === "Escape") onClose();
     };
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [onClose]);
 
-    const handleFormSubmit = async (e) => {
-        e.preventDefault();
-        setLoading(true);
-        try {
-            await axios.post(`${API}/advance/register`, {
-                ...formData,
-                phone: formData.number,
-                domain: formData.interestedDomain, // Map to what the backend expects
-            });
-            toast.success("Application submitted successfully!");
-            setIsSuccess(true);
-            if (onSuccess) onSuccess();
-        } catch (error) {
-            toast.error(error.response?.data?.message || "Submission failed");
-        } finally {
-            setLoading(false);
-        }
-    };
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    if (name === "number" && value !== "" && !/^\d+$/.test(value)) {
+      return;
+    }
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
-    return createPortal(
-        <div className="fixed inset-0 z-[9999] flex items-end md:items-center justify-center bg-[#0a0a0b]/80 backdrop-blur-md md:p-6 overflow-hidden animate-in fade-in duration-300">
-            <div className="w-full max-w-[950px] mt-auto md:my-auto h-[92vh] md:h-fit md:min-h-[500px] xl:h-[650px] bg-white rounded-t-[32px] md:rounded-[24px] shadow-2xl relative flex flex-col md:flex-row animate-in slide-in-from-bottom-full md:zoom-in-95 duration-300 border border-white/10 overflow-hidden">
-                
-                {/* Mobile Drag Handle (Visual) */}
-                <div className="w-full flex justify-center pt-4 pb-2 md:hidden absolute top-0 left-0 bg-white z-[150] rounded-t-[32px]">
-                    <div className="w-12 h-1.5 bg-slate-200 rounded-full"></div>
-                </div>
+  const handleFormSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      await axios.post(`${API}/advance/register`, {
+        ...formData,
+        phone: formData.number,
+        domain: formData.interestedDomain,
+      });
+      toast.success("Application submitted successfully!");
+      setIsSuccess(true);
+      if (onSuccess) onSuccess();
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Submission failed");
+    } finally {
+      setLoading(false);
+    }
+  };
 
-                {/* Close Button */}
-                <button 
-                    onClick={onClose}
-                    title="Close"
-                    className="absolute top-5 right-5 md:top-6 md:right-6 w-8 h-8 md:w-10 md:h-10 bg-slate-100 hover:bg-rose-500 text-slate-500 hover:text-white rounded-full flex items-center justify-center text-sm md:text-lg font-bold z-[200] shadow-sm transition-all duration-200"
-                >
-                    ✕
-                </button>
+  return createPortal(
+    <div
+      className="mc-root fixed inset-0 z-[9999] flex items-end justify-center bg-[#000F1B]/72 p-0 backdrop-blur-md md:items-center md:p-6"
+      onClick={onClose}
+      role="presentation"
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="apply-popup-title"
+        onClick={(event) => event.stopPropagation()}
+        className="relative flex max-h-[94vh] w-full max-w-[980px] flex-col overflow-hidden rounded-t-[28px] border border-[#D6DCEE]/60 bg-white shadow-[0_32px_90px_-20px_rgba(0,15,27,0.55)] md:flex-row md:rounded-[30px]"
+      >
+        {/* Mobile drag handle */}
+        <div className="flex w-full justify-center bg-white pt-3 pb-1 md:hidden">
+          <div className="h-1.5 w-12 rounded-full bg-[#D6DCEE]" />
+        </div>
 
-                {/* Left Side: Premium Modern Info Column (Light Theme) */}
-                <div className="hidden md:flex md:w-[42%] bg-gradient-to-br from-slate-50 via-white to-emerald-50/50 p-10 flex-col justify-between relative overflow-hidden group shadow-inner border-r border-slate-100">
-                    <div className="absolute top-[-20%] left-[-10%] w-72 h-72 bg-emerald-500/5 rounded-full blur-[80px] pointer-events-none group-hover:bg-emerald-500/10 transition-all duration-700" />
-                    <div className="absolute bottom-[-10%] right-[-10%] w-64 h-64 bg-blue-500/5 rounded-full blur-[60px] pointer-events-none" />
-                    
-                    <div className="relative z-10">
-                        <div className="mb-10 inline-block h-12">
-                            <img src={IMAGE_HELPER.LOGO} alt="Accenlearn" className="h-full object-contain drop-shadow-sm" />
-                        </div>
-                        <h2 className="text-3xl md:text-4xl font-black text-slate-900 leading-[1.15] mb-5 tracking-tight">
-                            Accelerate <br/>Your Tech <br/>
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500">Career.</span>
-                        </h2>
-                        <p className="text-slate-600 text-sm leading-relaxed mb-10 font-medium border-l-2 border-emerald-500 pl-4">
-                            Join the elite upskilling ecosystem designed exclusively for modern tech professionals.
-                        </p>
+        {/* Close Button */}
+        <button
+          type="button"
+          onClick={onClose}
+          title="Close"
+          aria-label="Close application popup"
+          className="absolute right-4 top-4 z-[200] flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#D6DCEE] bg-[#F8FAFE] text-[#11395B] shadow-sm transition hover:border-[#000F1B] hover:bg-[#000F1B] hover:text-white md:right-5 md:top-5"
+        >
+          <RiCloseLine className="text-xl" />
+        </button>
 
-                        <div className="space-y-4">
-                            {[
-                                { icon: <FaCheckCircle />, title: "Premium Curriculum", desc: "Crafted by Top 1% Engineers" },
-                                { icon: <FaCheckCircle />, title: "AI-First Approach", desc: "Build with GenAI & Modern Stacks" },
-                                { icon: <FaCheckCircle />, title: "Elite Network", desc: "Direct referrals to 500+ partners" }
-                            ].map((item, i) => (
-                                <div key={i} className="flex gap-4 p-3.5 rounded-xl bg-white border border-slate-100 hover:border-emerald-200 hover:shadow-sm transition-all">
-                                    <div className="text-emerald-500 mt-0.5 text-lg">{item.icon}</div>
-                                    <div>
-                                        <p className="text-slate-800 font-bold text-sm tracking-wide">{item.title}</p>
-                                        <p className="text-slate-500 text-[11px] leading-relaxed mt-0.5">{item.desc}</p>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    <div className="relative z-10 pt-8 mt-6 border-t border-slate-200">
-                        <div className="flex -space-x-3 mb-4">
-                            {[SubhraImg, RudraImg, RohanImg, RajaImg, PrabhleenImg].map((img, i) => (
-                                <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-slate-100 overflow-hidden shadow-sm transform hover:-translate-y-1 transition-transform">
-                                    <img src={img} alt="alumni" className="w-full h-full object-cover object-top" />
-                                </div>
-                            ))}
-                            <div className="w-10 h-10 rounded-full border-2 border-white bg-emerald-600 flex items-center justify-center text-[11px] font-bold text-white shadow-sm z-10">
-                                +5k
-                            </div>
-                        </div>
-                        <p className="text-slate-500 text-[11px] font-medium leading-relaxed">Join 5000+ alumni working at top tech giants globally.</p>
-                    </div>
-                </div>
-
-                {/* Right Side: Professional Form Column */}
-                <div className="w-full md:w-[62%] bg-white pt-14 pb-6 px-6 md:p-12 flex flex-col h-full relative z-10 overflow-hidden">
-                    {isSuccess ? (
-                        <div className="flex flex-col items-center justify-center h-full text-center space-y-4 animate-in zoom-in duration-500">
-                            <div className="w-16 h-16 md:w-20 md:h-20 bg-emerald-50 rounded-full flex items-center justify-center mb-2">
-                                <FaCheckCircle className="text-emerald-500 text-4xl md:text-5xl" />
-                            </div>
-                            <h3 className="text-2xl md:text-3xl font-black text-[#050d2f]">Successfully Sent!</h3>
-                            <p className="text-slate-500 max-w-sm mx-auto leading-relaxed text-xs md:text-sm">
-                                Thank you for your application. Our team will review your details and connect with you shortly.
-                            </p>
-                            <button
-                                onClick={onClose}
-                                className="mt-8 px-10 py-3.5 bg-emerald-600 text-white font-bold rounded-xl hover:bg-emerald-700 transition-all shadow-lg uppercase tracking-widest text-xs"
-                            >
-                                Done
-                            </button>
-                        </div>
-                    ) : (
-                        <div className="flex flex-col h-full">
-                            <div className="mb-0 flex-shrink-0">
-                                <h3 className="text-xl md:text-2xl font-black text-[#050d2f]">
-                                    {popupType === "brochure" ? "Download Curriculum" : "Program Application"}
-                                </h3>
-                                <p className="text-slate-400 text-xs md:text-sm mt-1">
-                                    {popupType === "brochure" 
-                                        ? "Complete the details to access the complete syllabus."
-                                        : "Complete the steps below to secure your spot."}
-                                </p>
-                            </div>
-
-                    <form id="advanced-apply-form" onSubmit={handleFormSubmit} className="mt-6 md:mt-8 space-y-5 flex-1 overflow-y-auto px-1 custom-scrollbar pr-3 md:pr-5 pb-6">
-                        {/* Name & Phone Grid */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div className="relative group">
-                                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 block ml-1">Full Name</label>
-                                <div className="relative">
-                                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-emerald-600 transition-colors">
-                                        <FaUser size={14} />
-                                    </div>
-                                    <input
-                                        type="text"
-                                        name="name"
-                                        value={formData.name}
-                                        onChange={handleInputChange}
-                                        required
-                                        placeholder="Rahul Sharma"
-                                        className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/5 outline-none transition-all text-sm font-medium"
-                                    />
-                                </div>
-                            </div>
-
-                            <div className="relative group">
-                                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 block ml-1">Mobile Number</label>
-                                <div className="relative">
-                                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-emerald-600 transition-colors">
-                                        <FaPhone size={14} />
-                                    </div>
-                                    <input
-                                        type="number"
-                                        name="number"
-                                        value={formData.number}
-                                        onChange={handleInputChange}
-                                        required
-                                        placeholder="Enter your 10 digit mobile"
-                                        className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/5 outline-none transition-all text-sm font-medium"
-                                    />
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Email with Logic */}
-                        <div className="relative group">
-                            <label className="text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-1.5 block ml-1">Work/Personal Email</label>
-                            <div className="relative flex gap-2">
-                                <div className="relative flex-1">
-                                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-emerald-600 transition-colors">
-                                        <FaEnvelope size={14} />
-                                    </div>
-                                    <input
-                                        type="email"
-                                        name="email"
-                                        value={formData.email}
-                                        onChange={handleInputChange}
-                                        required
-                                        placeholder="rahul.sharma@example.com"
-                                        className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/5 outline-none transition-all text-sm font-medium"
-                                    />
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Target Program & Primary Goal section moved up, removing previous grid */}
-
-                        <CustomSelect
-                            label="Target Program"
-                            icon={<FaBullseye className="text-emerald-500" />}
-                            name="interestedDomain"
-                            value={formData.interestedDomain}
-                            onChange={handleInputChange}
-                            placeholder="Select intended learning path"
-                            options={[
-                                { value: "Artificial Intelligence", label: "Artificial Intelligence" },
-                                { value: "Data Structures and Algorithms", label: "Data Structures and Algorithms" },
-                                { value: "Full Stack Software Development", label: "Full Stack Software Development" },
-                                { value: "Machine Learning", label: "Machine Learning" },
-                                { value: "Data Science", label: "Data Science" },
-                                { value: "Cloud Computing", label: "Cloud Computing" },
-                                { value: "Cyber Security", label: "Cyber Security" },
-                                { value: "Data Analytics", label: "Data Analytics" },
-                                { value: "DevOps", label: "DevOps" },
-                                { value: "SQL", label: "SQL" },
-                                { value: "Digital Marketing", label: "Digital Marketing" },
-                                { value: "Human Resource", label: "Human Resource" },
-                                { value: "Finance", label: "Finance" },
-                                { value: "Business Analytics", label: "Business Analytics" },
-                                { value: "Stock Market", label: "Stock Market" },
-                                { value: "Graphics Designing", label: "Graphics Designing" },
-                                { value: "Psychology", label: "Psychology" },
-                                { value: "Medical Coding", label: "Medical Coding" }
-                            ]}
-                        />
-
-                        <CustomSelect
-                            label="Primary Goal"
-                            icon={<FaCheckCircle className="text-emerald-500" />}
-                            name="goal"
-                            value={formData.goal}
-                            onChange={handleInputChange}
-                            placeholder="What do you want to achieve?"
-                            options={[
-                                { value: "Career Transition", label: "Career Transition" },
-                                { value: "Upskilling", label: "Upskilling" },
-                                { value: "Other", label: "Other" }
-                            ]}
-                        />
-
-                        {/* Authorization Checkbox */}
-                        <div className="flex items-start gap-3 mt-4 mb-2 animate-in fade-in duration-500">
-                            <input 
-                                type="checkbox" 
-                                id="authorize_popup" 
-                                required 
-                                className="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-600 cursor-pointer"
-                            />
-                            <label htmlFor="authorize_popup" className="text-[10px] md:text-[11px] text-slate-500 leading-relaxed cursor-pointer select-none">
-                                I authorise <span className="font-bold">Accenlearn</span> & its representatives to contact me with updates and notifications via Email/SMS/WhatsApp/Call. This will override DND/NDNC
-                            </label>
-                        </div>
-
-                    </form>
-                    
-                    {/* Submit Footer - Fixed at bottom */}
-                    <div className="pt-4 md:pt-6 mt-4 flex-shrink-0 flex gap-3 border-t border-slate-100 bg-white">
-                        <button
-                            type="button"
-                            onClick={onClose}
-                            className="hidden md:block flex-1 py-4 bg-slate-100 text-slate-500 hover:bg-slate-200 font-bold rounded-xl transition-all uppercase tracking-widest text-[11px]"
-                        >
-                            Cancel
-                        </button>
-                        <button
-                            type="submit"
-                            form="advanced-apply-form"
-                            disabled={loading}
-                            className="flex-[2] py-4 bg-emerald-600 text-white font-black rounded-xl hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-600/30 disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-[0.2em] text-xs flex items-center justify-center gap-2 group"
-                        >
-                            {loading ? "Submitting..." : (popupType === "brochure" ? "Get Brochure" : "Apply Now")} 
-                            <span className="group-hover:translate-x-1 transition-transform">→</span>
-                        </button>
-                    </div>
-                        </div>
-                    )}
-                </div>
+        {/* Left Column: Midnight Architectural Grid Panel */}
+        <div className="mc-grid-dark relative hidden w-[40%] shrink-0 flex-col justify-between overflow-hidden p-7 text-white md:flex lg:p-8">
+          <div className="relative z-10">
+            {/* Logo inside crisp white pill */}
+            <div className="inline-flex rounded-xl bg-white px-3 py-1.5 shadow-md">
+              <img
+                src={IMAGE_HELPER.LOGO}
+                alt="AccenLearn"
+                className="h-8 w-auto object-contain"
+              />
             </div>
-            
-            <style>{`
-                .custom-scrollbar::-webkit-scrollbar { width: 5px; }
-                .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-                .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
-                .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
-            `}</style>
-        </div>,
-        document.body
-    );
+
+            <div className="mt-5">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#B8CFE7]">
+                <span className="mc-live-dot h-2 w-2 rounded-full bg-[#FF3838]" />
+                {popupType === "brochure" ? "Syllabus Access" : "Cohort Admissions"}
+              </span>
+
+              <h2 className="mt-3.5 text-[28px] font-extrabold leading-[1.12] tracking-[-0.03em] text-white lg:text-[32px]">
+                Accelerate Your Tech{" "}
+                <MarkerText variant="underline" color="#FF3838">
+                  Career.
+                </MarkerText>
+              </h2>
+
+              <p className="mt-3 text-[13.5px] leading-relaxed text-[#D6DCEE]">
+                Join the upskilling ecosystem designed for modern tech, management, and healthcare learners.
+              </p>
+            </div>
+
+            <div className="mt-5 space-y-2.5">
+              {HIGHLIGHTS.map((item) => (
+                <div
+                  key={item.title}
+                  className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.05] p-3 backdrop-blur-sm"
+                >
+                  <span
+                    className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
+                    style={{ backgroundColor: item.chipBg, color: item.accent }}
+                  >
+                    <FaCheckCircle className="h-3.5 w-3.5" />
+                  </span>
+                  <div>
+                    <p className="text-[13.5px] font-extrabold text-white">{item.title}</p>
+                    <p className="text-[11.5px] text-[#B8CFE7]">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="relative z-10 mt-5 border-t border-white/10 pt-4">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold text-[#D6DCEE]">
+              <span className="rounded-full bg-white/10 px-3 py-1">24 Programs</span>
+              <span className="rounded-full bg-white/10 px-3 py-1">Tech · Mgmt · Health</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column: Clean Form Panel */}
+        <div className="flex min-h-0 w-full flex-1 flex-col bg-white md:w-[60%]">
+          {isSuccess ? (
+            <div className="flex flex-1 flex-col items-center justify-center px-6 py-14 text-center sm:px-10">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#ECF7F5] text-[#0B4045] shadow-sm">
+                <FaCheckCircle className="text-3xl" />
+              </div>
+              <span className="mt-5 inline-block rounded-full bg-[#EEF5FF] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#11395B]">
+                Received
+              </span>
+              <h3 className="mt-3 text-[28px] font-extrabold tracking-[-0.025em] text-[#000000]">
+                Successfully Sent!
+              </h3>
+              <p className="mt-2.5 max-w-sm text-[14.5px] leading-relaxed text-[#535353]">
+                Thank you for your application. Our team will review your details and connect with you shortly.
+              </p>
+              <button
+                type="button"
+                onClick={onClose}
+                className="mc-btn-primary mt-7 inline-flex cursor-pointer items-center justify-center px-10 py-3.5 text-[15px]"
+              >
+                Done
+              </button>
+            </div>
+          ) : (
+            <div className="flex min-h-0 flex-1 flex-col">
+              {/* Header */}
+              <div className="shrink-0 border-b border-[#EEF2F9] px-6 pt-5 pb-4 pr-14 md:px-8 md:pt-7 md:pb-4 md:pr-16">
+                <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#FF3838]">
+                  {popupType === "brochure" ? "Free Brochure" : "Quick Enrollment"}
+                </span>
+                <h3
+                  id="apply-popup-title"
+                  className="mt-1 text-[23px] font-extrabold tracking-[-0.025em] text-[#000000] md:text-[26px]"
+                >
+                  {popupType === "brochure" ? "Download Curriculum" : "Program Application"}
+                </h3>
+                <p className="mt-0.5 text-[13.5px] text-[#535353]">
+                  {popupType === "brochure"
+                    ? "Complete the details to access the complete syllabus."
+                    : "Complete the steps below to secure your spot."}
+                </p>
+              </div>
+
+              {/* Form Body */}
+              <form
+                id="advanced-apply-form"
+                onSubmit={handleFormSubmit}
+                className="mc-popup-scroll flex-1 space-y-4 overflow-y-auto px-6 py-5 md:px-8 md:py-5"
+              >
+                {/* Name & Mobile Grid */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="apply-name"
+                      className="mb-1.5 ml-0.5 block text-[11px] font-extrabold uppercase tracking-[0.11em] text-[#11395B]"
+                    >
+                      Full Name
+                    </label>
+                    <div className="relative">
+                      <FaUser className="pointer-events-none absolute left-4 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#707070]" />
+                      <input
+                        id="apply-name"
+                        type="text"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleInputChange}
+                        required
+                        placeholder="Rahul Sharma"
+                        className="w-full rounded-2xl border-[1.5px] border-[#D6DCEE] bg-[#F8FAFE] py-3 pl-10 pr-4 text-[14px] font-semibold text-[#070808] placeholder-[#707070]/75 outline-none transition focus:border-[#11395B] focus:bg-white focus:ring-4 focus:ring-[#11395B]/10"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="apply-number"
+                      className="mb-1.5 ml-0.5 block text-[11px] font-extrabold uppercase tracking-[0.11em] text-[#11395B]"
+                    >
+                      Mobile Number
+                    </label>
+                    <div className="relative">
+                      <FaPhone className="pointer-events-none absolute left-4 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#707070]" />
+                      <input
+                        id="apply-number"
+                        type="tel"
+                        inputMode="numeric"
+                        maxLength={15}
+                        name="number"
+                        value={formData.number}
+                        onChange={handleInputChange}
+                        required
+                        placeholder="10-digit number"
+                        className="w-full rounded-2xl border-[1.5px] border-[#D6DCEE] bg-[#F8FAFE] py-3 pl-10 pr-4 text-[14px] font-semibold text-[#070808] placeholder-[#707070]/75 outline-none transition focus:border-[#11395B] focus:bg-white focus:ring-4 focus:ring-[#11395B]/10"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Email */}
+                <div>
+                  <label
+                    htmlFor="apply-email"
+                    className="mb-1.5 ml-0.5 block text-[11px] font-extrabold uppercase tracking-[0.11em] text-[#11395B]"
+                  >
+                    Work / Personal Email
+                  </label>
+                  <div className="relative">
+                    <FaEnvelope className="pointer-events-none absolute left-4 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#707070]" />
+                    <input
+                      id="apply-email"
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      required
+                      placeholder="rahul.sharma@example.com"
+                      className="w-full rounded-2xl border-[1.5px] border-[#D6DCEE] bg-[#F8FAFE] py-3 pl-10 pr-4 text-[14px] font-semibold text-[#070808] placeholder-[#707070]/75 outline-none transition focus:border-[#11395B] focus:bg-white focus:ring-4 focus:ring-[#11395B]/10"
+                    />
+                  </div>
+                </div>
+
+                {/* Target Program & Primary Goal */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <CustomSelect
+                    label="Target Program"
+                    icon={<FaBullseye className="h-3 w-3 text-[#FF3838]" />}
+                    name="interestedDomain"
+                    value={formData.interestedDomain}
+                    onChange={handleInputChange}
+                    placeholder="Select learning path"
+                    options={PROGRAM_OPTIONS}
+                    openUp
+                  />
+
+                  <CustomSelect
+                    label="Primary Goal"
+                    icon={<FaCheckCircle className="h-3 w-3 text-[#0B4045]" />}
+                    name="goal"
+                    value={formData.goal}
+                    onChange={handleInputChange}
+                    placeholder="Select your goal"
+                    options={GOAL_OPTIONS}
+                    openUp
+                  />
+                </div>
+
+                {/* Authorization Checkbox */}
+                <div className="rounded-2xl border border-[#EEF2F9] bg-[#F8FAFE] px-4 py-3">
+                  <label
+                    htmlFor="authorize_popup"
+                    className="flex cursor-pointer items-start gap-3 text-[11.5px] leading-relaxed text-[#535353]"
+                  >
+                    <input
+                      type="checkbox"
+                      id="authorize_popup"
+                      required
+                      className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-[#B8CFE7] accent-[#FF3838]"
+                    />
+                    <span>
+                      I authorise <strong className="font-bold text-[#11395B]">Accenlearn</strong> &amp; its representatives to contact me with updates and notifications via Email/SMS/WhatsApp/Call. This will override DND/NDNC.
+                    </span>
+                  </label>
+                </div>
+
+                {/* Quick WhatsApp reassurance line to keep spacing balanced */}
+                <div className="flex flex-wrap items-center justify-between gap-2 px-0.5 pt-0.5 text-[12px] text-[#707070]">
+                  <span>No spam · Callback from our admissions team.</span>
+                  <a
+                    href="https://wa.me/919344322482"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-bold text-[#11395B] transition hover:text-[#FF3838]"
+                  >
+                    <FaWhatsapp className="h-3.5 w-3.5 text-[#16A34A]" />
+                    Prefer WhatsApp?
+                  </a>
+                </div>
+              </form>
+
+              {/* Footer Actions */}
+              <div className="flex shrink-0 items-center gap-3 border-t border-[#EEF2F9] bg-white px-6 py-4 md:px-8 md:py-4">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="mc-btn-secondary hidden flex-1 cursor-pointer py-3.5 text-[14px] md:inline-flex md:items-center md:justify-center"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  form="advanced-apply-form"
+                  disabled={loading}
+                  className="mc-btn-primary inline-flex flex-[2] cursor-pointer items-center justify-center gap-2 py-3.5 text-[15px] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <span>
+                    {loading
+                      ? "Submitting..."
+                      : popupType === "brochure"
+                        ? "Get Brochure"
+                        : "Apply Now"}
+                  </span>
+                  {!loading && <FaArrowRight className="h-3.5 w-3.5" />}
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <style>{`
+        .mc-popup-scroll::-webkit-scrollbar { width: 4px; }
+        .mc-popup-scroll::-webkit-scrollbar-track { background: transparent; }
+        .mc-popup-scroll::-webkit-scrollbar-thumb { background: #d6dcee; border-radius: 9999px; }
+        .mc-popup-scroll::-webkit-scrollbar-thumb:hover { background: #b8cfe7; }
+      `}</style>
+    </div>,
+    document.body
+  );
 };
 
 export default AdvancedApplyPopup;
